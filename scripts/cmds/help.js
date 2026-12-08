@@ -1,136 +1,257 @@
 const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
 
-function applyFont(text) {
-  const map = {
-    A: '𝙰', B: '𝙱', C: '𝙲', D: '𝙳', E: '𝙴', F: '𝙵',
-    G: '𝙶', H: '𝙷', I: '𝙸', J: '𝙹', K: '𝙺', L: '𝙻',
-    M: '𝙼', N: '𝙽', O: '𝙾', P: '𝙿', Q: '𝚀', R: '𝚁',
-    S: '𝚂', T: '𝚃', U: '𝚄', V: '𝚅', W: '𝚆', X: '𝚇',
-    Y: '𝚈', Z: '𝚉',
-    a: '𝚊', b: '𝚋', c: '𝚌', d: '𝚍', e: '𝚎', f: '𝚏',
-    g: '𝚐', h: '𝚑', i: '𝚒', j: '𝚓', k: '𝚔', l: '𝚕',
-    m: '𝚖', n: '𝚗', o: '𝚘', p: '𝚙', q: '𝚚', r: '𝚛',
-    s: '𝚜', t: '𝚝', u: '𝚞', v: '𝚟', w: '𝚠', x: '𝚡',
-    y: '𝚢', z: '𝚣'
-  };
-  return text.split('').map(c => map[c] || c).join('');
+let fonts;
+try {
+  fonts = require('../../func/font.js');
+} catch (error) {
+  fonts = { bold: (t) => t, sansSerif: (t) => t, monospace: (t) => t, fancy: (t) => t };
+}
+
+// Photos de Minato : une seule, choisie au hasard à chaque envoi
+const PHOTOS = [
+  "https://i.ibb.co/60dWkPDS/38d69b144426.jpg",
+  "https://i.ibb.co/6RYyqZzf/ceeb07a68b2a.jpg",
+  "https://i.ibb.co/GvkJwMFd/db4dccc26af4.jpg"
+];
+
+// Decor : Minato Namikaze (l'Éclair Jaune de Konoha) - cadre double ligne
+const SPARK = "⚡ ─── ✦ ─── 🍃 ─── ✦ ─── ⚡";
+const TOP = "╔═══════ ⚡ ═══════ ⚡ ═══════╗";
+const MID = "╠═══════════════════════════╣";
+const BOT = "╚═══════ 🌀 ═══════ 🌀 ═══════╝";
+const QUOTE = "« Je suis l Éclair Jaune de Konoha. »";
+const END = "└────────────────────────";
+
+function header(title) {
+  return [
+    SPARK,
+    TOP,
+    "║  🟡 " + fonts.bold("MINATO NAMIKAZE") + " ✦ " + fonts.bold("MENU") + " 🔵",
+    MID,
+    "║  " + fonts.bold(title),
+    "║  🍃 " + QUOTE,
+    BOT,
+    ""
+  ].join("\n") + "\n";
+}
+
+function footer() {
+  return [
+    "",
+    SPARK,
+    TOP,
+    "║  ⚡ " + fonts.bold("Hiraishin no Jutsu : Menu") + " ⚡",
+    "║  🎀 " + fonts.bold("Éditeur : Camille Uchiha"),
+    BOT,
+    SPARK
+  ].join("\n");
+}
+
+function toTitleCase(str) {
+  if (!str) return '';
+  return str.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+}
+
+// Envoie le texte avec UNE photo de Minato au hasard (texte seul si la photo échoue)
+async function sendWithPhoto(message, body) {
+  const url = PHOTOS[Math.floor(Math.random() * PHOTOS.length)];
+  try {
+    const stream = await global.utils.getStreamFromURL(url);
+    return await message.reply({ body, attachment: stream });
+  } catch (error) {
+    console.error("[help] Photo indisponible :", error.message);
+    return message.reply(body);
+  }
 }
 
 module.exports = {
   config: {
     name: "help",
-    version: "5.0",
-    author: "Camille 🩵",
+    aliases: [],
+    version: "7.1.0",
+    author: "Christus",
+    editor: "Camille Uchiha",
+    countDown: 5,
     role: 0,
-    category: "blue lock"
+    description: {
+      fr: "🧰 Affiche la liste des commandes disponibles et leurs détails"
+    },
+    category: "info",
+    guide: {
+      fr: "{pn} : menu principal\n{pn} <commande> : infos sur une commande\n{pn} basics : commandes de base\n{pn} search <mot> : rechercher une commande"
+    }
   },
 
-  onStart: async ({ message, args, event, role }) => {
-    const prefix = await getPrefix(event.threadID);
+  onStart: async function ({ message, args, event, role }) {
+    const prefix = getPrefix(event.threadID);
+    const arg = args[0]?.toLowerCase();
 
-    const frame = "█";
-    const line = `${frame.repeat(16)}`;
+    const allCommands = [];
+    const seen = new Set();
 
-    if (!args[0]) {
-      let screen = `
-${line}
-${frame} ⚽📺 𝙱𝙻𝚄𝙴 𝙻𝙾𝙲𝙺 - 𝚅𝙸𝙴𝚆𝙸𝙽𝙶 𝚂𝚈𝚂𝚃𝙴𝙼 ${frame}
-${line}
+    for (const [name, cmd] of commands) {
+      if (cmd.config.role > role) continue;
+      if (!seen.has(name)) {
+        seen.add(name);
+        allCommands.push(cmd);
+      }
+    }
 
-👁️ Transmission en cours…
-📡 Chargement des joueurs…
+    allCommands.sort((a, b) => a.config.name.localeCompare(b.config.name));
 
-${line}
-`;
+    if (!arg) {
+      const categorized = {};
 
-      const categories = {};
+      for (const cmd of allCommands) {
+        const cat = cmd.config.category || "other";
+        if (!categorized[cat]) categorized[cat] = [];
+        categorized[cat].push(cmd.config.name);
+      }
+
+      const sortedCats = Object.keys(categorized).sort();
+
+      let msg = header("⚡ Techniques disponibles (" + allCommands.length + ")");
+
+      for (const cat of sortedCats) {
+        msg += `┌─⟪ ⚡ ${fonts.bold(toTitleCase(cat))} ⟫ ✦ ${categorized[cat].length}\n`;
+
+        const cmds = categorized[cat].sort();
+
+        for (let i = 0; i < cmds.length; i += 3) {
+          const line = cmds
+            .slice(i, i + 3)
+            .map(c => `➤ ${fonts.sansSerif(c)}`)
+            .join("  ");
+          msg += `├ ${line}\n`;
+        }
+
+        msg += END + "\n\n";
+      }
+
+      msg += `${fonts.bold("🌀 Détails d une technique :")} ${prefix}help <commande>\n`;
+      msg += `${fonts.bold("🌀 Techniques de base :")} ${prefix}help basics\n`;
+      msg += `${fonts.bold("🌀 Recherche :")} ${prefix}help search <mot>`;
+      msg += footer();
+
+      return sendWithPhoto(message, msg);
+    }
+
+    if (arg === "basics") {
+      const basicCmdList = [
+        "register", "items", "gift", "bal", "bank", "active", "streak",
+        "vault", "bag", "rank", "ratings", "report", "trade", "uid",
+        "pet", "rosashop", "garden", "arena", "mtls"
+      ];
+
+      const validCommands = [];
+
+      for (const cmdName of basicCmdList) {
+        const cmd = commands.get(cmdName);
+        if (cmd && cmd.config.role <= role) {
+          validCommands.push(cmd);
+        }
+      }
+
+      if (validCommands.length === 0) {
+        return message.reply(fonts.bold("❌ Aucune commande de base disponible pour ton rôle."));
+      }
+
+      let msg = header("✅ Techniques de base");
+      msg += "┌─⟪ ⚡ Essentiel ⟫\n";
+
+      for (const cmd of validCommands) {
+        const cfg = cmd.config;
+        const desc = cfg.description?.fr || "Aucune description";
+        msg += `├ ➤ ${prefix}${cfg.name} ${fonts.bold("➜")} ${desc}\n`;
+      }
+
+      msg += END + "\n\n";
+      msg += `${fonts.bold("🌀 Explore encore plus de techniques !")}\n`;
+      msg += `${fonts.bold("🌀 Voir tout :")} ${prefix}help`;
+      msg += footer();
+
+      return sendWithPhoto(message, msg);
+    }
+
+    if (arg === "search" || arg === "find") {
+      const searchStr = args[1];
+      if (!searchStr) {
+        return message.reply(
+          `🔎 Recherche une commande en ajoutant un mot-clé.\n\n${fonts.bold("EXEMPLE :")} ${prefix}help search shop`
+        );
+      }
+
+      const results = [];
+      const searchLower = searchStr.toLowerCase();
 
       for (const [name, cmd] of commands) {
         if (cmd.config.role > role) continue;
-
-        const cat = cmd.config.category || "UNKNOWN";
-        if (!categories[cat]) categories[cat] = [];
-        categories[cat].push(name);
+        const cfg = cmd.config;
+        const searchableText = `${cfg.name} ${cfg.category || ""} ${(cfg.aliases || []).join(" ")} ${cfg.description?.fr || ""}`.toLowerCase();
+        if (searchableText.includes(searchLower)) {
+          results.push(cmd);
+        }
       }
 
-      for (const cat of Object.keys(categories).sort()) {
-        screen += `
-${line}
-${frame} ⚡ ${applyFont(cat.toUpperCase())} ⚡ ${frame}
-${line}
-`;
-
-        categories[cat].sort().forEach(cmd => {
-          screen += `📺▶ ${applyFont(cmd)}\n`;
-        });
-
-        screen += `${line}\n`;
+      if (results.length === 0) {
+        return sendWithPhoto(message, header("🔎 Résultats (0)") + "❓ Aucun résultat." + footer());
       }
 
-      screen += `
-${line}
-📊 COMMANDES : ${commands.size}
-⚽ PREFIX : ${prefix}
+      const topResults = results.slice(0, 5);
+      let msg = header(`🔎 Résultats de recherche (${topResults.length})`);
+      msg += "┌─⟪ ⚡ Trouvé ⟫\n";
 
-${line}
+      for (const cmd of topResults) {
+        const cfg = cmd.config;
+        const aliasesList = cfg.aliases && cfg.aliases.length > 0 ? `  (alias : ${cfg.aliases.join(", ")})` : "";
+        msg += `├ ➤ ${prefix}${fonts.bold(cfg.name)}${aliasesList}\n`;
+        msg += `│    ${fonts.bold("➜")} ${cfg.description?.fr || "Aucune description"}\n`;
+      }
 
-👁️ Ego commente :
-“Regarde bien…
-seuls les systèmes les plus efficaces survivent.”
+      msg += END + "\n";
+      msg += footer();
 
-${line}
-`;
-
-      return message.reply(screen);
+      return sendWithPhoto(message, msg);
     }
 
-    // Détail d’une commande
-    const name = args[0].toLowerCase();
-    const cmd = commands.get(name) || commands.get(aliases.get(name));
+    const cmdName = args[0];
+    let cmd = commands.get(cmdName);
+    if (!cmd) {
+      const alias = aliases.get(cmdName);
+      if (alias) cmd = commands.get(alias);
+    }
 
     if (!cmd) {
-      return message.reply(`
-${line}
-❌ 📺 SIGNAL INTROUVABLE
-${line}
-
-👁️ La transmission a échoué…
-${line}
-`);
+      return message.reply(fonts.bold(`❌ La commande "${cmdName}" n existe pas`));
     }
 
     const cfg = cmd.config;
-    const usage = (cfg.guide?.en || "{pn} " + cfg.name).replace("{pn}", prefix);
 
-    const detail = `
-${line}
-⚽📺 PLAYER FEED
-${line}
+    let usage = cfg.guide?.fr || "Aucun guide disponible";
+    usage = usage.replace(/{p}/g, prefix).replace(/{n}/g, cfg.name).replace(/{pn}/g, prefix + cfg.name);
 
-👁️ NAME : ${applyFont(cfg.name)}
-📊 VERSION : ${cfg.version}
-👑 ROLE : ${cfg.role}
-⏳ COOLDOWN : ${cfg.countDown || 2}s
+    const roleText = cfg.role == 0 ? "Tous les utilisateurs" : cfg.role == 1 ? "Admins du groupe" : cfg.role == 2 ? "Admin du bot" : "Inconnu";
 
-${line}
+    const detail = `${SPARK}
+${TOP}
+║  🟡 ${fonts.bold("TECHNIQUE ✦ " + toTitleCase(cfg.name))} 🔵
+${MID}
+║ ❖ Nom : ${fonts.sansSerif(cfg.name)}
+║ ❖ Auteur : ${cfg.author || "Inconnu"}
+║ ❖ Éditeur : ${cfg.editor || "Camille Uchiha"}
+║ ❖ Description : ${cfg.description?.fr || "Aucune"}
+║ ❖ Utilisation : ${fonts.monospace(usage)}
+║ ❖ Catégorie : ${cfg.category || "other"}
+║ ❖ Délai : ${cfg.countDown || 1}s
+║ ❖ Rôle : ${roleText}
+║ ❖ Alias : ${cfg.aliases?.length ? cfg.aliases.join(", ") : "Aucun"}
+${MID}
+║  🍃 ${QUOTE}
+${BOT}
+${SPARK}`;
 
-🧠 DESCRIPTION :
-${cfg.longDescription?.en || "Aucune donnée"}
-
-${line}
-
-📌 USAGE :
-${usage}
-
-${line}
-
-👁️ Ego :
-“Ce joueur… est encore en train de se révéler.”
-
-${line}
-`;
-
-    return message.reply(detail);
+    return sendWithPhoto(message, detail);
   }
 };
+          
