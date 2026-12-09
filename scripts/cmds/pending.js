@@ -14,7 +14,7 @@ module.exports = {
 		longDescription: "Approuver ou rejeter les demandes d'utilisateurs ou de groupes avec une interface propre.",
 		category: "utility",
 	guide: {
-			fr: "{pn} user : Voir les utilisateurs en attente\n{pn} thread : Voir les groupes en attente\n{pn} all : Voir tout"
+			en: "{pn} user : Voir les utilisateurs en attente\n{pn} thread : Voir les groupes en attente\n{pn} all : Voir tout"
 		}
 	},
 
