@@ -125,7 +125,7 @@ module.exports = {
 		description: { fr: "Autorise ou retire des utilisateurs pour lancer les commandes sans préfixe." },
 		category: "owner",
 		guide: {
-			fr: "{pn} add <@mention | UID | réponse> : autorise un utilisateur\n{pn} remove <@mention | UID> : retire l'autorisation\n{pn} list : affiche les utilisateurs autorisés\nLes utilisateurs autorisés peuvent ensuite écrire directement le nom d'une commande."
+			en: "{pn} add <@mention | UID | réponse> : autorise un utilisateur\n{pn} remove <@mention | UID> : retire l'autorisation\n{pn} list : affiche les utilisateurs autorisés\nLes utilisateurs autorisés peuvent ensuite écrire directement le nom d'une commande."
 		}
 	},
 
