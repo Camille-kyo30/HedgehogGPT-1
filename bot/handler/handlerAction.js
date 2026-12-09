@@ -61,12 +61,21 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 		switch (event.type) {
 			case "message":
 			case "message_reply":
-			case "message_unsend":
+			case "message_unsend": {
 				onFirstChat();
-				onChat();
+				const prefix = event.threadID ? global.utils.getPrefix(event.threadID) : global.GoatBot.config.prefix;
+				const isPrefixedMessage = typeof event.body === "string" && event.body.startsWith(prefix);
+				const adminIDs = (global.GoatBot.config.adminBot || []).map(String);
+				const senderID = String(event.senderID || event.userID || event.author || "");
+
+				// Unprefixed onChat handlers can execute commands/actions: allow these only for bot admins.
+				if (isPrefixedMessage || adminIDs.includes(senderID))
+					onChat();
+
 				onStart();
 				onReply();
 				break;
+			}
 			case "event":
 				handlerEvent();
 				onEvent();
