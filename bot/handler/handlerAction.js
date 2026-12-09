@@ -2,9 +2,23 @@ const createFuncMessage = global.utils.message;
 const handlerCheckDB = require("./handlerCheckData.js");
 
 module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData) => {
-	const handlerEvents = require(process.env.NODE_ENV == 'development' ? "./handlerEvents.dev.js" : "./handlerEvents.js")(api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData);
+	const handlerEvents = require(process.env.NODE_ENV == 'development' ? "./handlerEvents.dev.js" : "./handlerEvents.js")(
+		api, threadModel, userModel, dashBoardModel, globalModel,
+		usersData, threadsData, dashBoardData, globalData
+	);
 
 	return async function (event) {
+		// Mark incoming Messenger messages as read/seen automatically.
+		if (event.type === "message" && event.threadID) {
+			try {
+				await api.markAsRead(event.threadID, true);
+				await api.markAsSeen?.();
+			}
+			catch (error) {
+				global.utils.log.warn("MESSENGER SEEN", `Unable to mark thread ${event.threadID} as seen`, error);
+			}
+		}
+
 		// Check if the bot is in the inbox and anti inbox is enabled
 		if (
 			global.GoatBot.config.antiInbox == true &&
@@ -14,6 +28,23 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 			return;
 
 		const message = createFuncMessage(api, event);
+		const originalReply = message.reply;
+
+		// Only command responses display the typing indicator; normal chat messages do not.
+		message.reply = async function (form, callback) {
+			if (!event.threadID || typeof api.sendTypingIndicator !== "function")
+				return originalReply(form, callback);
+
+			const endTyping = api.sendTypingIndicator(event.threadID, () => {}, !!event.isGroup);
+			try {
+				await new Promise(resolve => setTimeout(resolve, 700));
+				return await originalReply(form, callback);
+			}
+			finally {
+				if (typeof endTyping === "function")
+					endTyping();
+			}
+		};
 
 		await handlerCheckDB(usersData, threadsData, event);
 		const handlerChat = await handlerEvents(event, message);
@@ -25,7 +56,6 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 			onReply, onEvent, handlerEvent, onReaction,
 			typ, presence, read_receipt
 		} = handlerChat;
-
 
 		onAnyEvent();
 		switch (event.type) {
@@ -53,13 +83,6 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 			case "read_receipt":
 				read_receipt();
 				break;
-			// case "friend_request_received":
-			// { /* code block */ }
-			// break;
-
-			// case "friend_request_cancel"
-			// { /* code block */ }
-			// break;
 			default:
 				break;
 		}
