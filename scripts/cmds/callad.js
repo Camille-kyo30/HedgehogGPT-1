@@ -489,7 +489,7 @@ module.exports = {
 	},
 
 	langs: {
-		fr: {
+		en: {
 			missingMessage: "⚠️ [MESSAGE VIDE]\n\n⚡ Même l'Éclair Jaune ne peut pas livrer un parchemin vide.",
 			noAdmin: "💀 [AUCUN HOKAGE]\n\n⚡ Aucun admin n'est configuré pour recevoir ton message.",
 			success: "⚡ [TRANSMISSION RÉUSSIE]\n\n🍃 Message envoyé à %1 admin(s) du village.\n\n🌀 %2",
