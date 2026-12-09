@@ -666,3 +666,16 @@ module.exports = {
 		}
 	}
 };
+
+// Le fork tourne en "en" : on réutilise les textes français pour les deux langues
+(function () {
+	const m = module.exports;
+	if (m.langs && m.langs.fr && !m.langs.en) m.langs.en = m.langs.fr;
+	for (const key of ["description", "guide"]) {
+		const v = m.config[key];
+		if (v && typeof v === "object") {
+			v.en = v.en || v.fr;
+			v.fr = v.fr || v.en;
+		}
+	}
+})();
