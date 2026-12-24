@@ -8,14 +8,17 @@ module.exports = {
 		role: 1,
 		description: {
 			vi: "bật/tắt chế độ chỉ quản trị của viên nhóm mới có thể sử dụng bot",
-			en: "turn on/off only admin box can use bot"
+			en: "turn on/off only admin box can use bot",
+			fr: "Activer ou désactiver le mode réservé aux administrateurs du groupe"
 		},
-		category: "box chat",
+		category: "discussion de groupe",
 		guide: {
 			vi: "   {pn} [on | off]: bật/tắt chế độ chỉ quản trị viên nhóm mới có thể sử dụng bot"
 				+ "\n   {pn} noti [on | off]: bật/tắt thông báo khi người dùng không phải là quản trị viên nhóm sử dụng bot",
 			en: "   {pn} [on | off]: turn on/off the mode only admin of group can use bot"
-				+ "\n   {pn} noti [on | off]: turn on/off the notification when user is not admin of group use bot"
+				+ "\n   {pn} noti [on | off]: turn on/off the notification when user is not admin of group use bot",
+			fr: "   {pn} [on | off] : active ou désactive le mode réservé aux administrateurs du groupe"
+				+ "\n   {pn} noti [on | off] : active ou désactive la notification lorsqu'un utilisateur qui n'est pas administrateur utilise le bot"
 		}
 	},
 
@@ -33,6 +36,13 @@ module.exports = {
 			turnedOnNoti: "Turned on the notification when user is not admin of group use bot",
 			turnedOffNoti: "Turned off the notification when user is not admin of group use bot",
 			syntaxError: "Syntax error, only use {pn} on or {pn} off"
+		},
+		fr: {
+			turnedOn: "Le mode réservé aux administrateurs du groupe a été activé",
+			turnedOff: "Le mode réservé aux administrateurs du groupe a été désactivé",
+			turnedOnNoti: "La notification pour les utilisateurs qui ne sont pas administrateurs a été activée",
+			turnedOffNoti: "La notification pour les utilisateurs qui ne sont pas administrateurs a été désactivée",
+			syntaxError: "Erreur de syntaxe : utilise uniquement {pn} on ou {pn} off"
 		}
 	},
 
