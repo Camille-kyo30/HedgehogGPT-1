@@ -27,6 +27,7 @@
   },
   "nickNameBot": "minato namikaze』☜ヅ",
   "prefix": "¥",
+  "noprefix":"true",
   "database": {
     "type": "sqlite",
     "uriMongodb":"mongodb+srv://Hinata:W2fNh.H9iWFU22F@cluster0.cyattib.mongodb.net/OZADNOOB1?retryWrites=true&w=majority&appName=Cluster0",
