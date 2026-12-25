@@ -32,11 +32,17 @@ module.exports = {
 		countDown: 5,
 		role: 2,
 		description: {
+			fr: "Gérer tes fichiers de commandes",
 			vi: "Quản lý các tệp lệnh của bạn",
 			en: "Manage your command files"
 		},
 		category: "owner",
 		guide: {
+			fr: "   {pn} load <nom du fichier>"
+				+ "\n   {pn} loadAll"
+				+ "\n   {pn} unload <nom du fichier>"
+				+ "\n   {pn} install <url> <fichier.js> : installe une commande depuis un lien (raw)"
+				+ "\n   {pn} install <fichier.js> <code> : installe une commande à partir de son code",
 			vi: "   {pn} load <tên file lệnh>"
 				+ "\n   {pn} loadAll"
 				+ "\n   {pn} install <url> <tên file lệnh>: Tải xuống và cài đặt một tệp lệnh từ một url, url là đường dẫn đến tệp lệnh (raw)"
@@ -49,6 +55,28 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {
+			missingFileName: "⚠ | Tu as oublié le nom de la commande à recharger. Un détail essentiel, pourtant.",
+			loaded: "✓ | La commande \"%1\" est chargée. Évidemment.",
+			loadedError: "✗ | La commande \"%1\" a échoué. Lis l'erreur attentivement.\n%2: %3",
+			loadedSuccess: "✓ | %1 commande(s) chargée(s). C'est le minimum attendu.",
+			loadedFail: "✗ | %1 commande(s) n'ont pas pu être chargées. À corriger.\n%2",
+			openConsoleToSeeError: "👀 | Consulte la console. Les détails ne vont pas s'expliquer seuls.",
+			missingCommandNameUnload: "⚠ | Quelle commande dois-je décharger ? Je ne lis pas dans les pensées.",
+			unloaded: "✓ | La commande \"%1\" est déchargée. C'est réglé.",
+			unloadedError: "✗ | Impossible de décharger \"%1\".\n%2: %3",
+			missingUrlCodeOrFileName: "⚠ | Il me faut un lien ou du code, et un nom de fichier. Les deux.",
+			missingUrlOrCode: "⚠ | Sans lien ni code, je n'ai rien à installer. C'est logique.",
+			missingFileNameInstall: "⚠ | Donne un nom de fichier qui se termine par .js.",
+			invalidUrl: "⚠ | Ce lien n'est pas valide. Vérifie avant d'envoyer.",
+			invalidUrlOrCode: "⚠ | Je n'ai obtenu aucun code. Vérifie ta source.",
+			alreadExist: "⚠ | Ce fichier existe déjà. Si tu tiens à l'écraser, réagis à ce message. Réfléchis d'abord.",
+			installed: "✓ | La commande \"%1\" est installée dans %2. Tu peux me remercier.",
+			installedError: "✗ | L'installation de \"%1\" a échoué.\n%2: %3",
+			missingFile: "⚠ | Le fichier \"%1\" est introuvable. Tu es sûr du nom ?",
+			invalidFileName: "⚠ | Ce nom de fichier n'est pas valide.",
+			unloadedFile: "✓ | Commande \"%1\" déchargée."
+		},
 		vi: {
 			missingFileName: "⚠ | Vui lòng nhập vào tên lệnh bạn muốn reload",
 			loaded: "✓ | Đã load command \"%1\" thành công",
