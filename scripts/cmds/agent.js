@@ -20,7 +20,9 @@ const P = (props, required = []) => ({
 const outils = [
   { name: "liste_fichiers", description: "Liste les fichiers. repo (facultatif) = 'pseudo/nom' d'un fork.", parameters: P(["repo", "filtre"]) },
   { name: "lire_fichier", description: "Lit un fichier. repo facultatif pour un fork.", parameters: P(["chemin", "repo"], ["chemin"]) },
-  { name: "liste_forks", description: "Liste les forks du projet, les plus récemment mis à jour d'abord.", parameters: P([]) },
+  { name: "liste_forks", description: "Liste des forks récents. repo facultatif (par défaut : le projet du bot).", parameters: P(["repo"]) },
+  { name: "rechercher_github", description: "Cherche des dépôts sur tout GitHub. requete = syntaxe de recherche GitHub, ex : 'goatbot v3 language:javascript'.", parameters: P(["requete"], ["requete"]) },
+  { name: "creer_fork", description: "Crée un fork du dépôt 'pseudo/nom' sur le compte du propriétaire. Seulement s'il le demande.", parameters: P(["repo"], ["repo"]) },
   { name: "proposer_correction", description: "Ouvre une pull request avec le nouveau contenu complet d'un fichier.", parameters: P(["chemin", "contenu", "titre"], ["chemin", "contenu", "titre"]) }
 ];
 
@@ -70,11 +72,27 @@ async function executer(nom, a, etat) {
   }
 
   if (nom === "liste_forks") {
-    const info = (await api.get(`/repos/${moi}`)).data;
-    const racine = info.source?.full_name || moi;
+    const info = (await api.get(`/repos/${cible}`)).data;
+    const racine = a.repo ? cible : info.source?.full_name || moi;
     const { data } = await api.get(`/repos/${racine}/forks`, { params: { sort: "newest", per_page: 100 } });
     return data.sort((x, y) => y.pushed_at.localeCompare(x.pushed_at))
       .slice(0, 20).map(x => ({ repo: x.full_name, maj: x.pushed_at, etoiles: x.stargazers_count }));
+  }
+
+  if (nom === "rechercher_github") {
+    const { data } = await api.get("/search/repositories",
+      { params: { q: `${a.requete} fork:true`, sort: "updated", per_page: 10 } });
+    return data.items.map(x => ({ repo: x.full_name, description: x.description, maj: x.pushed_at, etoiles: x.stargazers_count, fork: x.fork }));
+  }
+
+  if (nom === "creer_fork") {
+    if (!a.repo) throw new Error("Indique le dépôt à forker.");
+    const jeton = process.env.GITHUB_FORK_TOKEN;
+    if (!jeton) throw new Error("Configure GITHUB_FORK_TOKEN pour créer des forks.");
+    if (etat.fork) throw new Error("Un seul fork par message.");
+    const { data } = await api.post(`/repos/${cible}/forks`, {}, { headers: { Authorization: `Bearer ${jeton}` } });
+    etat.fork = data.html_url;
+    return { fork: data.html_url, note: "GitHub peut mettre quelques minutes à le préparer." };
   }
 
   if (nom === "proposer_correction") {
@@ -129,7 +147,7 @@ async function discuter(historique, etat) {
 module.exports = {
   config: {
     name: "agent",
-    version: "2.0",
+    version: "3.0",
     author: "Camille Uchiha",
     countDown: 10,
     role: 3,
