@@ -24,6 +24,79 @@ function isURL(str) {
 	}
 }
 
+// ———————————————— AFFICHAGE CANVAS ———————————————— //
+function dessinerCarte(texte) {
+	const { createCanvas } = require("canvas");
+	const largeur = 900;
+	const erreur = /^\s*(✗|⚠)/.test(texte);
+	const couleur = erreur ? "#e5484d" : "#8b7cf6";
+	const propre = texte.replace(/^\s*(✓|✗|⚠|👀)\s*\|?\s*/u, "");
+
+	// Découpe le texte en lignes qui tiennent dans la carte
+	const mesure = createCanvas(1, 1).getContext("2d");
+	mesure.font = "28px sans-serif";
+	const lignes = [];
+	for (const paragraphe of propre.split("\n")) {
+		let ligne = "";
+		for (let mot of paragraphe.split(" ")) {
+			const essai = ligne ? `${ligne} ${mot}` : mot;
+			if (mesure.measureText(essai).width <= largeur - 120) {
+				ligne = essai;
+				continue;
+			}
+			if (ligne)
+				lignes.push(ligne);
+			while (mesure.measureText(mot).width > largeur - 120) {
+				let n = mot.length - 1;
+				while (n > 1 && mesure.measureText(mot.slice(0, n)).width > largeur - 120)
+					n--;
+				lignes.push(mot.slice(0, n));
+				mot = mot.slice(n);
+			}
+			ligne = mot;
+		}
+		lignes.push(ligne);
+	}
+	if (lignes.length > 25)
+		lignes.splice(24, lignes.length, "… (voir la console)");
+
+	const hauteur = 200 + lignes.length * 40;
+	const canvas = createCanvas(largeur, hauteur);
+	const ctx = canvas.getContext("2d");
+	ctx.fillStyle = "#12111a";
+	ctx.fillRect(0, 0, largeur, hauteur);
+	ctx.fillStyle = "#1d1b29";
+	ctx.fillRect(25, 25, largeur - 50, hauteur - 50);
+	ctx.fillStyle = couleur;
+	ctx.fillRect(25, 25, 10, hauteur - 50);
+	ctx.font = "bold 36px sans-serif";
+	ctx.fillText(erreur ? "COMMANDES · ATTENTION" : "COMMANDES", 60, 90);
+	ctx.fillRect(60, 110, largeur - 120, 2);
+	ctx.fillStyle = "#f2f1f7";
+	ctx.font = "28px sans-serif";
+	lignes.forEach((ligne, i) => ctx.fillText(ligne, 60, 160 + i * 40));
+	return canvas.toBuffer("image/png");
+}
+
+function enCanvas(message) {
+	return {
+		...message,
+		reply: (texte, callback) => {
+			try {
+				const { PassThrough } = require("stream");
+				const image = new PassThrough();
+				image.end(dessinerCarte(String(texte)));
+				image.path = "cmd.png";
+				return message.reply({ attachment: image }, callback);
+			}
+			catch (e) {
+				console.error("Canvas indisponible :", e.message);
+				return message.reply(texte, callback);
+			}
+		}
+	};
+}
+
 module.exports = {
 	config: {
 		name: "cmd",
@@ -125,6 +198,7 @@ module.exports = {
 
 	onStart: async ({ args, message, api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, event, commandName, getLang }) => {
 		const { unloadScripts, loadScripts } = global.utils;
+		message = enCanvas(message);
 		if (
 			args[0] == "load"
 			&& args.length == 2
@@ -274,6 +348,7 @@ module.exports = {
 
 	onReaction: async function ({ Reaction, message, event, api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, getLang }) {
 		const { loadScripts } = global.utils;
+		message = enCanvas(message);
 		const { author, data: { fileName, rawCode } } = Reaction;
 		if (event.userID != author)
 			return;
@@ -354,11 +429,11 @@ function loadScripts(folder, fileName, log, configCommands, api, threadModel, us
 							}, 80);
 							execSync(`npm install ${packageName} --save`, { stdio: "pipe" });
 							clearInterval(wating);
-							process.stderr.clearLine();
+							process.stderr.clearLine?.();
 						}
 						catch (error) {
 							clearInterval(wating);
-							process.stderr.clearLine();
+							process.stderr.clearLine?.();
 							throw new Error(`Can't install package ${packageName}`);
 						}
 					}
