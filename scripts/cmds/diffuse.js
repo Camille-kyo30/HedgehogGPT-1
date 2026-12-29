@@ -10,7 +10,7 @@ module.exports = {
   },
 
   onStart: async function ({ api, event, args, threadsData }) {
-    const adminUID = "61582667524413";
+    const adminUID = "61593963982581";
 
     const senderID = event.senderID;
 
