@@ -921,7 +921,7 @@ const drive = {
 					mimeType: 'application/vnd.google-apps.folder'
 				}
 			});
-			await driveApi.permissions.create({
+			await requireDriveApi().permissions.create({
 				fileId: data.id,
 				requestBody: {
 					role: 'reader',
@@ -931,7 +931,7 @@ const drive = {
 			parentID = data.id;
 		}
 		else if (!parentFolder.shared) {
-			await driveApi.permissions.create({
+			await requireDriveApi().permissions.create({
 				fileId: parentFolder.id,
 				requestBody: {
 					role: 'reader',
