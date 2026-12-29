@@ -20,7 +20,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Discute avec GPT",
 			vi: "GPT chat",
 			en: "GPT chat"
 		},

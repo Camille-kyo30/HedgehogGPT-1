@@ -8,7 +8,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 2,
-		description: {
+		description: { fr: "Récupère le fbstate actuel",
 			vi: "Lấy fbstate hiện tại",
 			en: "Get current fbstate"
 		},

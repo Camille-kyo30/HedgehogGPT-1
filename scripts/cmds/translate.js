@@ -9,7 +9,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Traduit un texte dans la langue voulue",
 			vi: "Dịch văn bản sang ngôn ngữ mong muốn - phong cách anime",
 			en: "Translate text to the desired language - anime extreme style"
 		},

@@ -8,7 +8,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 0,
 		role: 0,
-		description: {
+		description: { fr: "Configure le message de niveau",
 			vi: "Cấu hình rankup",
 			en: "Configure rankup"
 		},

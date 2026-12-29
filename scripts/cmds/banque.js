@@ -5,7 +5,7 @@ module.exports = {
   config: {
     name: "banque",
     version: "1.2",
-    description: "Deposit or withdraw money from the bank and earn interest",
+    description: { fr: "Dépose ou retire de l'argent à la banque et gagne des intérêts", en: "Deposit or withdraw money from the bank and earn interest" },
     guide: {
       vi: "",
       en: "{pn}Bank:\nInteret - Balance\n - Retrait \n- Depot \n- Transfert \n- Richest"

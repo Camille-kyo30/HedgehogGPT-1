@@ -8,7 +8,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Jeu : devine le mot",
 			vi: "chơi game đuổi hình bắt chữ",
 			en: "play game catch the word"
 		},

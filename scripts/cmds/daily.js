@@ -7,7 +7,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Récupère ton cadeau quotidien",
 			vi: "Nhận quà hàng ngày",
 			en: "Receive daily gift"
 		},

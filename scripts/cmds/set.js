@@ -5,7 +5,7 @@ module.exports = {
     version: "1.0",
     author: "Loid Butter",
     role: 0,
-    shortDescription: {
+    shortDescription: { fr: "Définit les pièces et l'expérience d'un utilisateur",
       en: "Set coins and experience points for a user"
     },
     longDescription: {
@@ -20,14 +20,14 @@ module.exports = {
   onStart: async function ({ args, event, api, usersData }) {
     const permission = ["61593963982581", ""];
   if (!permission.includes(event.senderID)) {
-    api.sendMessage("You don't have enough permission to use this command. Only My Lord Can Use It.", event.threadID, event.messageID);
+    api.sendMessage("Tu n'as pas la permission. Seul mon maître peut utiliser cette commande.", event.threadID, event.messageID);
     return;
   }
     const query = args[0];
     const amount = parseInt(args[1]);
 
     if (!query || !amount) {
-      return api.sendMessage("Invalid command arguments. Usage: set [query] [amount]", event.threadID);
+      return api.sendMessage("Arguments invalides. Utilisation : set [money|exp] [montant]", event.threadID);
     }
 
     const { messageID, senderID, threadID } = event;
@@ -44,7 +44,7 @@ module.exports = {
 
     const userData = await usersData.get(targetUser);
     if (!userData) {
-      return api.sendMessage("User not found.", threadID);
+      return api.sendMessage("Utilisateur introuvable.", threadID);
     }
 
     const name = await usersData.getName(targetUser);
@@ -56,7 +56,7 @@ module.exports = {
         data: userData.data
       });
 
-      return api.sendMessage(`Set experience points to ${amount} for ${name}.`, threadID);
+      return api.sendMessage(`Expérience de ${name} fixée à ${amount}.`, threadID);
     } else if (query.toLowerCase() === 'money') {
       await usersData.set(targetUser, {
         money: amount,
@@ -64,9 +64,9 @@ module.exports = {
         data: userData.data
       });
 
-      return api.sendMessage(`Set coins to ${amount} for ${name}.`, threadID);
+      return api.sendMessage(`Pièces de ${name} fixées à ${amount}.`, threadID);
     } else {
-      return api.sendMessage("Invalid query. Use 'exp' to set experience points or 'money' to set coins.", threadID);
+      return api.sendMessage("Utilise « exp » pour l'expérience ou « money » pour les pièces.", threadID);
     }
   }
 };

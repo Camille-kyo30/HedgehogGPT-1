@@ -5,7 +5,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 60,
 		role: 0,
-		description: {
+		description: { fr: "Actualise les infos d'un groupe ou d'un utilisateur",
 			vi: "làm mới thông tin nhóm chat hoặc người dùng",
 			en: "refresh information of group chat or user"
 		},

@@ -8,7 +8,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Cherche une application sur l'App Store",
 			vi: "Tìm app trên appstore",
 			en: "Search app on appstore"
 		},

@@ -11,7 +11,7 @@ module.exports = {
 		author: "NTKhang",
 		cooldowns: 5,
 		role: 1,
-		description: {
+		description: { fr: "Change automatiquement le surnom des nouveaux membres",
 			vi: "Tự đổi biệt danh cho thành viên mới vào nhóm chat",
 			en: "Auto change nickname of new member"
 		},

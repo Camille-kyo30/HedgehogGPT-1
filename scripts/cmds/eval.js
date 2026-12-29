@@ -7,7 +7,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 2,
-		description: {
+		description: { fr: "Teste du code rapidement",
 			vi: "Test code nhanh",
 			en: "Test code quickly"
 		},

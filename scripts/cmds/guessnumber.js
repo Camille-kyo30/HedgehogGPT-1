@@ -26,7 +26,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Jeu : devine le nombre",
 			vi: "Game đoán số",
 			en: "Guess number game"
 		},

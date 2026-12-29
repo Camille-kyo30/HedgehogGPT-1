@@ -9,7 +9,7 @@ module.exports = {
     author: "Azadx69x",
     countDown: 5,
     role: 0,
-    shortDescription: { en: "Convert an image to image URL" },
+    shortDescription: { fr: "Convertit une image en lien", en: "Convert an image to image URL" },
     longDescription: { en: "Upload image to Imgbb by replying to a photo or sending it directly" },
     category: "upload",
     guide: { en: "{pn} reply to an image or send an image directly" }
@@ -17,10 +17,10 @@ module.exports = {
 
   onStart: async function({ api, event }) {
     let attachment = event.messageReply?.attachments?.[0] || event.attachments?.[0];
-    if (!attachment) return api.sendMessage('Please reply to a valid image.', event.threadID, event.messageID);
+    if (!attachment) return api.sendMessage("Réponds à une image valide.", event.threadID, event.messageID);
 
     const imageUrl = attachment.url || attachment.previewUrl;
-    if (!imageUrl) return api.sendMessage('Please reply to a valid image.', event.threadID, event.messageID);
+    if (!imageUrl) return api.sendMessage("Réponds à une image valide.", event.threadID, event.messageID);
 
     try {
       const imageResponse = await axios.get(imageUrl, { responseType: 'arraybuffer' });
@@ -37,7 +37,7 @@ module.exports = {
 
     } catch (err) {
       console.error(err);
-      return api.sendMessage('❌ Failed to upload image to Imgbb.', event.threadID, event.messageID);
+      return api.sendMessage("❌ Impossible d'envoyer l'image sur Imgbb.", event.threadID, event.messageID);
     }
   }
 };

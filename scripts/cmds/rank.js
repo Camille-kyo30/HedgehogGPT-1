@@ -25,7 +25,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Affiche ton niveau ou celui des personnes taguées",
 			vi: "Xem level của bạn hoặc người được tag. Có thể tag nhiều người",
 			en: "View your level or the level of the tagged person. You can tag many people"
 		},
@@ -967,5 +967,5 @@ function checkFormatColor(color, enableUrl = true) {
 		(enableUrl ? !isUrl(color) : true) &&
 		!Array.isArray(color)
 	)
-		throw new Error(`The color format must be a hex, rgb, rgba ${enableUrl ? ", url image" : ""} or an array of colors`);
+		throw new Error(`La couleur doit être au format hex, rgb, rgba${enableUrl ? ", une image (lien)" : ""} ou une liste de couleurs`);
 }

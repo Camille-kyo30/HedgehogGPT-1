@@ -5,7 +5,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Affiche l'ID du groupe",
 			vi: "Xem id nhóm chat của bạn",
 			en: "View threadID of your group chat"
 		},

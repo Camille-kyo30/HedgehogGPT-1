@@ -9,7 +9,7 @@ module.exports = {
 		version: "1.5",
 		author: "Chat GPT, NTKhang",
 		role: 2,
-		description: {
+		description: { fr: "Vérifie et installe les mises à jour",
 			en: "Check for and install updates for the chatbot.",
 			vi: "Kiểm tra và cài đặt phiên bản mới nhất của chatbot trên GitHub."
 		},
@@ -56,7 +56,7 @@ module.exports = {
 		if (fs.existsSync(dirBootLogTemp)) {
 			const threadID = fs.readFileSync(dirBootLogTemp, "utf-8");
 			fs.removeSync(dirBootLogTemp);
-			api.sendMessage("The chatbot has been restarted.", threadID);
+			api.sendMessage("Le bot a redémarré.", threadID);
 		}
 	},
 

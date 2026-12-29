@@ -8,7 +8,7 @@ module.exports = {
  author: "Camille",
  countDown: 5,
  role: 0,
- description: "extract file",
+ description: { fr: "Affiche le contenu d'un fichier de commande", en: "extract file" },
  category: "owner",
  guide: "{pn} Write a file name"
  },

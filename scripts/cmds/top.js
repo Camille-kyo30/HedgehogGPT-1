@@ -4,7 +4,7 @@ module.exports = {
     version: "1.3",
     author: "XxGhostxX", // Ce script a été créé par XxGhostxX, ne pas modifier sans autorisation.
     role: 0,
-    shortDescription: {
+    shortDescription: { fr: "Classement des 50 plus riches",
       en: "🎉 Top 50 Rich Users 💵"
     },
     longDescription: {

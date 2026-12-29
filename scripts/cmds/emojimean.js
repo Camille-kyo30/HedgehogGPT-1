@@ -19,7 +19,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Donne le sens d'un emoji",
 			vi: "Tìm nghĩa của emoji",
 			en: "Find the meaning of emoji"
 		},

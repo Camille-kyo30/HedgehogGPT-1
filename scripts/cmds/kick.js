@@ -5,7 +5,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 1,
-		description: {
+		description: { fr: "Exclut un membre du groupe",
 			vi: "Kick thành viên khỏi box chat",
 			en: "Kick member out of chat box"
 		},

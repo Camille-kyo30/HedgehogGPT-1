@@ -5,7 +5,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Compte les messages des membres depuis l'arrivée du bot",
 			vi: "Xem số lượng tin nhắn của tất cả thành viên hoặc bản thân (tính từ lúc bot vào nhóm)",
 			en: "View the number of messages of all members or yourself (since the bot joined the group)"
 		},

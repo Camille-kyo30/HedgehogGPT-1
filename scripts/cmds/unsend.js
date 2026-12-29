@@ -5,7 +5,7 @@ module.exports = {
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		description: { fr: "Retire un message du bot",
 			vi: "Gỡ tin nhắn của bot",
 			en: "Unsend bot's message"
 		},

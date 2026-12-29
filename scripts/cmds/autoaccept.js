@@ -6,7 +6,7 @@ module.exports = {
     author: "JV Barcenas",
     countDown: 13,
     role: 2,
-    shortDescription: "accept users",
+    shortDescription: { fr: "Accepte les demandes d'ami", en: "accept users" },
     longDescription: "accept users",
     category: "owner",
   },
@@ -53,7 +53,7 @@ module.exports = {
       }
 
       if (success.length > 0) {
-        api.sendMessage(`» Successfully accepted friend requests for ${success.length} people:\n\n${success.join("\n")}${failed.length > 0 ? `\n» Failed to accept friend requests for ${failed.length} people: ${failed.join("\n")}` : ""}`, targetThreadID, () => {
+        api.sendMessage(`» ${success.length} demande(s) d'ami acceptée(s) :\n\n${success.join("\n")}${failed.length > 0 ? `\n» Échec pour ${failed.length} people: ${failed.join("\n")}` : ""}`, targetThreadID, () => {
           api.sendMessage(`Auto-accepted friend requests:\n${success.join("\n")}`, targetUserID);
         });
       }
