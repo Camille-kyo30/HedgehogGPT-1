@@ -20,9 +20,18 @@
 const { spawn } = require("child_process");
 const log = require("./logger/log.js");
 
-// Hébergeurs sans « fichier secret » (Railway) : appstate fourni par la variable APPSTATE.
-if (process.env.APPSTATE)
-	require("fs").writeFileSync(require("path").join(__dirname, "account.txt"), process.env.APPSTATE);
+// Session Facebook fournie par une variable d'environnement privée (Render).
+// Le nom du fichier doit correspondre à celui calculé dans Goat.js selon NODE_ENV.
+if (process.env.APPSTATE) {
+	const fs = require("fs");
+	const path = require("path");
+	const nodeEnv = process.env.NODE_ENV;
+	const accountFile = `account${["production", "development"].includes(nodeEnv) ? ".dev.txt" : ".txt"}`;
+	fs.writeFileSync(path.join(__dirname, accountFile), process.env.APPSTATE, {
+		encoding: "utf8",
+		mode: 0o600
+	});
+}
 
 function startProject() {
 	const child = spawn("node", ["Goat.js"], {
