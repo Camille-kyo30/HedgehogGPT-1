@@ -22,6 +22,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"missingKeyword": "Tu n'as saisi aucun mot-clé", "noResult": "Aucun résultat pour %1"},
 		vi: {
 			missingKeyword: "Bạn chưa nhập từ khóa",
 			noResult: "Không tìm thấy kết quả nào cho từ khóa %1"

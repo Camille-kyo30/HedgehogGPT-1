@@ -19,6 +19,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"alreadyInGroup": "Déjà dans le groupe", "successAdd": "- %1 membre(s) ajouté(s) au groupe", "failedAdd": "- Impossible d'ajouter %1 membre(s)", "approve": "- %1 membre(s) en attente d'approbation", "invalidLink": "Donne un lien Facebook valide", "cannotGetUid": "Impossible d'obtenir l'UID", "linkNotExist": "Ce profil n'existe pas", "cannotAddUser": "Le bot est bloqué, ou cette personne refuse les ajouts par des inconnus"},
 		vi: {
 			alreadyInGroup: "Đã có trong nhóm",
 			successAdd: "- Đã thêm thành công %1 thành viên vào nhóm",

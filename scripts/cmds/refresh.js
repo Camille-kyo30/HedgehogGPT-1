@@ -23,6 +23,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"refreshMyThreadSuccess": "✅ | Infos du groupe actualisées", "refreshThreadTargetSuccess": "✅ | Infos du groupe %1 actualisées", "errorRefreshMyThread": "❌ | Échec de l'actualisation du groupe", "errorRefreshThreadTarget": "❌ | Échec pour le groupe %1", "refreshMyUserSuccess": "✅ | Tes infos sont actualisées", "refreshUserTargetSuccess": "✅ | Infos de %1 actualisées", "errorRefreshMyUser": "❌ | Échec de l'actualisation de tes infos", "errorRefreshUserTarget": "❌ | Échec pour %1"},
 		vi: {
 			refreshMyThreadSuccess: "✅ | Đã làm mới thông tin nhóm chat của bạn thành công!",
 			refreshThreadTargetSuccess: "✅ | Đã làm mới thông tin nhóm chat %1 thành công!",

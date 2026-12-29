@@ -20,6 +20,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"money": "Tu as %1$", "moneyOf": "%1 a %2$"},
 		vi: {
 			money: "Bạn đang có %1$",
 			moneyOf: "%1 đang có %2$"

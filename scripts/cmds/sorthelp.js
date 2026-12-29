@@ -16,6 +16,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"savedName": "Aide triée par nom", "savedCategory": "Aide triée par catégorie"},
 		vi: {
 			savedName: "Đã lưu cài đặt sắp xếp danh sách help theo thứ tự chữ cái",
 			savedCategory: "Đã lưu cài đặt sắp xếp danh sách help theo thứ tự thể loại"

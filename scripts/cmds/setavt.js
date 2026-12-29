@@ -28,6 +28,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"cannotGetImage": "❌ | Impossible de récupérer l'image", "invalidImageFormat": "❌ | Format d'image invalide", "changedAvatar": "✅ | Photo du bot changée"},
 		vi: {
 			cannotGetImage: "❌ | Đã xảy ra lỗi khi truy vấn đến url hình ảnh",
 			invalidImageFormat: "❌ | Định dạng hình ảnh không hợp lệ",

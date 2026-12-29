@@ -34,6 +34,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"missingFileName": "⚠️ | Saisis le nom de l'évènement à recharger", "loaded": "✅ | Évènement « %1 » chargé", "loadedError": "❌ | Échec du chargement de « %1 »\n%2 : %3", "loadedSuccess": "✅ | Évènement « %1 » chargé", "loadedFail": "❌ | Échec du chargement de « %1 »\n%2", "missingCommandNameUnload": "⚠️ | Saisis le nom à décharger", "unloaded": "✅ | Évènement « %1 » déchargé", "unloadedError": "❌ | Échec du déchargement de « %1 »\n%2 : %3", "missingUrlCodeOrFileName": "⚠️ | Donne le lien ou le code et le nom du fichier", "missingUrlOrCode": "⚠️ | Donne le lien ou le code à installer", "missingFileNameInstall": "⚠️ | Donne un nom de fichier en .js", "invalidUrlOrCode": "⚠️ | Impossible de récupérer le code", "alreadExist": "⚠️ | Ce fichier existe déjà. Réagis pour l'écraser", "installed": "✅ | « %1 » installé dans %2", "installedError": "❌ | Échec de l'installation de « %1 »\n%2 : %3", "missingFile": "⚠️ | Fichier « %1 » introuvable", "invalidFileName": "⚠️ | Nom de fichier invalide", "unloadedFile": "✅ | « %1 » déchargé"},
 		vi: {
 			missingFileName: "⚠️ | Vui lòng nhập vào tên lệnh bạn muốn reload",
 			loaded: "✅ | Đã load event command \"%1\" thành công",

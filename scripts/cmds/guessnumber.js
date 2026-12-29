@@ -64,6 +64,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"charts": "🏆 | Classement :\n%1", "pageInfo": "Page %1/%2", "noScore": "⭕ | Personne n'a encore de score.", "noPermissionReset": "⚠️ | Tu ne peux pas réinitialiser le classement.", "notFoundUser": "⚠️ | ID %1 introuvable dans le classement.", "userRankInfo": "🏆 | Classement :\nNom : %1\nScore : %2\nParties : %3\nVictoires : %4\n%5\nDéfaites : %6\nTaux de victoire : %7%\nTemps de jeu : %8", "digits": "%1 chiffres : %2", "resetRankSuccess": "✅ | Classement réinitialisé.", "invalidCol": "⚠️ | Choisis 4, 5 ou 6 chiffres", "invalidMode": "⚠️ | Mode : single ou multi", "created": "✅ | Partie créée.", "gameName": "DEVINE LE NOMBRE", "gameGuide": "⏳ | Règles :\nTu as %1 essais.\nAprès chaque essai, tu reçois le nombre de chiffres corrects (à gauche) et bien placés (à droite).", "gameNote": "📄 | Note :\nLes chiffres vont de 0 à 9, sans répétition, et le nombre peut commencer par 0.", "replyToPlayGame": "🎮 | Réponds à ce message avec tes %1 chiffres.", "invalidNumbers": "⚠️ | Saisis %1 chiffres", "win": "🎉 | Bravo : %1 trouvé en %2 essais, %3 points bonus.", "loss": "🤦‍♂️ | Perdu, le nombre était %1."},
 		vi: {
 			charts: "🏆 | Bảng xếp hạng:\n%1",
 			pageInfo: "Trang %1/%2",

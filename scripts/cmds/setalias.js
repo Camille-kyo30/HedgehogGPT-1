@@ -33,6 +33,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"commandNotExist": "❌ La commande « %1 » n'existe pas", "aliasExist": "❌ L'alias « %1 » existe déjà pour « %2 »", "addAliasSuccess": "✅ Alias « %1 » ajouté à « %2 »", "noPermissionAdd": "❌ Tu ne peux pas ajouter l'alias « %1 » à « %2 »", "aliasIsCommand": "❌ « %1 » est déjà le nom d'une commande", "aliasExistInGroup": "❌ L'alias « %1 » existe déjà pour « %2 » ici", "addAliasToGroupSuccess": "✅ Alias « %1 » ajouté à « %2 » dans ce groupe", "aliasNotExist": "❌ « %2 » n'a pas d'alias « %1 »", "removeAliasSuccess": "✅ Alias « %1 » retiré de « %2 »", "noPermissionDelete": "❌ Tu ne peux pas retirer l'alias « %1 » de « %2 »", "noAliasInGroup": "❌ « %1 » n'a pas d'autre alias ici", "removeAliasInGroupSuccess": "✅ Alias « %1 » retiré de « %2 » dans ce groupe", "aliasList": "📜 Alias du système :\n%1", "noAliasInSystem": "⚠️ Aucun alias dans le système", "notExistAliasInGroup": "⚠️ Aucun alias propre à ce groupe", "aliasListInGroup": "📜 Alias de ce groupe :\n%1"},
 		vi: {
 			commandNotExist: "❌ Lệnh \"%1\" không tồn tại",
 			aliasExist: "❌ Tên gọi \"%1\" đã tồn tại cho lệnh \"%2\" trong hệ thống",

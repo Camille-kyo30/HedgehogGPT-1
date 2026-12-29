@@ -17,6 +17,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"needAdmin": "Le bot doit être admin du groupe"},
 		vi: {
 			needAdmin: "Vui lòng thêm quản trị viên cho bot trước khi sử dụng tính năng này"
 		},

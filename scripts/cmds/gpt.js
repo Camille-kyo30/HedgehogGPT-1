@@ -36,6 +36,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"apiKeyEmpty": "Ajoute une clé API OpenAI dans scripts/cmds/gpt.js", "invalidContentDraw": "Dis-moi quoi dessiner", "yourAreUsing": "Attends la fin de ta demande précédente", "processingRequest": "Traitement en cours, patiente quelques minutes", "invalidContent": "Saisis ton message", "error": "Une erreur est survenue\n%1", "clearHistory": "Historique effacé"},
 		vi: {
 			apiKeyEmpty: "Vui lòng cung cấp api key cho openai tại file scripts/cmds/gpt.js",
 			invalidContentDraw: "Vui lòng nhập nội dung bạn muốn vẽ",

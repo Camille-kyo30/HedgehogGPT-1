@@ -42,6 +42,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"missingContent": "Saisis le message", "shortcutExists": "Le raccourci « %1 » existe. Réagis pour le remplacer", "shortcutExistsByOther": "Le raccourci %1 appartient à un autre membre", "added": "Raccourci ajouté : %1 => %2", "addedAttachment": " avec %1 pièce(s) jointe(s)", "missingKey": "Quel raccourci supprimer ?", "notFound": "Aucun raccourci « %1 » ici", "onlyAdmin": "Seuls les admins peuvent supprimer les raccourcis des autres", "deleted": "Raccourci %1 supprimé", "empty": "Aucun raccourci dans ce groupe", "message": "Message", "attachment": "Pièce jointe", "list": "Tes raccourcis", "listWithTypeStart": "Raccourcis commençant par « %1 »", "listWithTypeEnd": "Raccourcis finissant par « %1 »", "listWithTypeContain": "Raccourcis contenant « %1 »", "listWithTypeStartNot": "Aucun raccourci ne commence par « %1 »", "listWithTypeEndNot": "Aucun raccourci ne finit par « %1 »", "listWithTypeContainNot": "Aucun raccourci ne contient « %1 »", "onlyAdminRemoveAll": "Seuls les admins peuvent tout supprimer", "confirmRemoveAll": "Supprimer tous les raccourcis ? (réagis pour confirmer)", "removedAll": "Tous les raccourcis sont supprimés"},
 		vi: {
 			missingContent: 'Vui lòng nhập nội dung tin nhắn',
 			shortcutExists: 'Shortcut %1 đã tồn tại, thả cảm xúc bất kì vào tin nhắn này để thay thế nội dung của shortcut',

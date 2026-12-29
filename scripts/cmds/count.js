@@ -21,6 +21,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"count": "Nombre de messages par membre :", "endMessage": "Les membres absents de la liste n'ont envoyé aucun message.", "page": "Page [%1/%2]", "reply": "Réponds avec le numéro de page pour voir la suite", "result": "%1 est %2e avec %3 messages", "yourResult": "Tu es %1e avec %2 messages dans ce groupe", "invalidPage": "Numéro de page invalide"},
 		vi: {
 			count: "Số tin nhắn của các thành viên:",
 			endMessage: "Những người không có tên trong danh sách là chưa gửi tin nhắn nào.",

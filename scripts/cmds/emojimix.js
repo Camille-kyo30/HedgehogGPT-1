@@ -21,6 +21,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"error": "Impossible de mélanger %1 et %2", "success": "Mélange de %1 et %2 : %3 image(s)"},
 		vi: {
 			error: "Rất tiếc, emoji %1 và %2 không mix được",
 			success: "Emoji %1 và %2 mix được %3 ảnh"

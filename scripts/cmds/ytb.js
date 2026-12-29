@@ -51,6 +51,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"error": "❌ Erreur : %1", "noResult": "⭕ Aucun résultat pour %1", "choose": "%1Réponds avec un numéro, ou autre chose pour annuler", "video": "vidéo", "audio": "audio", "downloading": "⬇️ Téléchargement %1 « %2 »", "downloading2": "⬇️ Téléchargement %1 « %2 »\n🔃 Vitesse : %3 Mo/s\n⏸️ Reçu : %4/%5 Mo (%6%)\n⏳ Reste : %7 s", "noVideo": "⭕ Aucune vidéo de moins de 83 Mo", "noAudio": "⭕ Aucun audio de moins de 26 Mo", "info": "💠 Titre : %1\n🏪 Chaîne : %2\n👨‍👩‍👧‍👦 Abonnés : %3\n⏱ Durée : %4\n👀 Vues : %5\n👍 J'aime : %6\n🆙 Date : %7\n🔠 ID : %8\n🔗 Lien : %9", "listChapter": "\n📖 Chapitres : %1\n"},
 		vi: {
 			error: "❌ Đã xảy ra lỗi: %1",
 			noResult: "⭕ Không có kết quả tìm kiếm nào phù hợp với từ khóa %1",

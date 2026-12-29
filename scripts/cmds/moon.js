@@ -30,6 +30,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"invalidDateFormat": "Format de date : JJ/MM/AAAA", "error": "Impossible d'obtenir la lune du %1", "invalidDate": "%1 n'est pas une date valide", "caption": "- La lune le %1"},
 		vi: {
 			invalidDateFormat: "Vui lòng nhập ngày/tháng/năm hợp lệ theo định dạng DD/MM/YYYY",
 			error: "Đã xảy ra lỗi không thể lấy ảnh mặt trăng của ngày %1",

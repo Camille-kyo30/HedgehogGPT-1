@@ -28,6 +28,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"onText": "activé", "offText": "désactivé", "onlyAdmin": "⚠️ | Seuls les admins peuvent ajouter des mots interdits", "missingWords": "⚠️ | Saisis les mots à interdire", "addedSuccess": "✅ | %1 mot(s) interdit(s) ajouté(s)", "alreadyExist": "❌ | %1 mot(s) déjà dans la liste : %2", "tooShort": "⚠️ | %1 mot(s) trop courts (moins de 2 caractères) : %2", "onlyAdmin2": "⚠️ | Seuls les admins peuvent retirer des mots interdits", "missingWords2": "⚠️ | Saisis les mots à retirer", "deletedSuccess": "✅ | %1 mot(s) retiré(s)", "notExist": "❌ | %1 mot(s) absents de la liste : %2", "emptyList": "⚠️ | La liste des mots interdits est vide", "badWordsList": "📑 | Mots interdits du groupe : %1", "onlyAdmin3": "⚠️ | Seuls les admins peuvent %1 cette fonction", "turnedOnOrOff": "✅ | Avertissement pour mots interdits %1", "onlyAdmin4": "⚠️ | Seuls les admins peuvent retirer un avertissement", "missingTarget": "⚠️ | Donne un ID ou tague la personne", "notWarned": "⚠️ | %1 n'a aucun avertissement", "removedWarn": "✅ | Un avertissement retiré à %1 | %2", "warned": "⚠️ | Mot interdit « %1 » détecté. Recommence et tu seras exclu.", "warned2": "⚠️ | Mot interdit « %1 » détecté. Deuxième fois : tu vas être exclu.", "needAdmin": "Le bot doit être admin pour exclure", "unwarned": "✅ | Avertissement retiré pour %1 | %2"},
 		vi: {
 			onText: "bật",
 			offText: "tắt",

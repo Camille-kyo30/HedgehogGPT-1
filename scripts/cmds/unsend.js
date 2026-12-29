@@ -17,6 +17,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"syntaxError": "Réponds au message à retirer"},
 		vi: {
 			syntaxError: "Vui lòng reply tin nhắn muốn gỡ của bot"
 		},

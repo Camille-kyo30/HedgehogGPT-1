@@ -74,6 +74,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"invalidImage": "Lien d'image invalide (jpg, jpeg, png, gif). Héberge ton image sur https://imgbb.com/ et prends le lien direct", "invalidAttachment": "Pièce jointe invalide, envoie une image", "invalidColor": "Couleur invalide : utilise un code hex (6 chiffres) ou rgba", "notSupportImage": "L'option « %1 » n'accepte pas d'image", "success": "Modifications enregistrées, voici l'aperçu", "reseted": "Réglages remis par défaut", "invalidAlpha": "Choisis un nombre entre 0 et 1"},
 		vi: {
 			invalidImage: "Url hình ảnh không hợp lệ, vui lòng chọn 1 url với trang đích là hình ảnh (jpg, jpeg, png, gif), bạn có thể tải ảnh lên trang https://imgbb.com/ và chọn mục \"lấy link trực tiếp\" để lấy url hình ảnh",
 			invalidAttachment: "File đính kèm không phải là hình ảnh",

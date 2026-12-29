@@ -27,6 +27,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"monday": "Lundi", "tuesday": "Mardi", "wednesday": "Mercredi", "thursday": "Jeudi", "friday": "Vendredi", "saturday": "Samedi", "sunday": "Dimanche", "alreadyReceived": "Tu as déjà pris ton cadeau", "received": "Tu reçois %1 pièces et %2 exp"},
 		vi: {
 			monday: "Thứ 2",
 			tuesday: "Thứ 3",

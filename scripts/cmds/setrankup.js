@@ -34,6 +34,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"changedMessage": "Message de niveau : %1", "missingAttachment": "Joins une image", "changedAttachment": "%1 fichier(s) ajouté(s)"},
 		vi: {
 			changedMessage: "Đã thay đổi tin nhắn rankup thành: %1",
 			missingAttachment: "Bạn phải đính kèm ảnh để cấu hình ảnh rankup",

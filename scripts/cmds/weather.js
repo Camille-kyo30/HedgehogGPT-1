@@ -41,6 +41,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"syntaxError": "Saisis un lieu", "notFound": "Lieu introuvable : %1", "error": "Erreur : %1", "today": "Météo du jour : %1\n%2\n🌡 Min - max %3°C - %4°C\n🌡 Ressenti %5°C - %6°C\n🌅 Lever %7\n🌄 Coucher %8\n🌃 Lever de lune %9\n🏙️ Coucher de lune %10\n🌞 Jour : %11\n🌙 Nuit : %12"},
 		vi: {
 			syntaxError: "Vui lòng nhập địa điểm",
 			notFound: "Không thể tìm thấy địa điểm: %1",

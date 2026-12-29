@@ -21,6 +21,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"syntaxError": "⚠️ Saisis une description", "error": "❗ Erreur, réessaie plus tard :\n%1", "serverError": "❗ Serveur surchargé, réessaie plus tard", "missingGoatApiKey": "❗ Clé GoatBot absente : obtiens-la sur goatbot.tk puis mets-la dans configCommands.json > envGlobal.goatbotApikey"},
 		vi: {
 			syntaxError: "⚠️ Vui lòng nhập prompt",
 			error: "❗ Đã có lỗi xảy ra, vui lòng thử lại sau:\n%1",

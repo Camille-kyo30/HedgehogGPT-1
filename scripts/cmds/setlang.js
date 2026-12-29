@@ -25,6 +25,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"setLangForAll": "Langue par défaut du bot : %1", "setLangForCurrent": "Langue de cette discussion : %1", "noPermission": "Réservé aux admins du bot", "langNotFound": "Langue introuvable : %1"},
 		vi: {
 			setLangForAll: "Đã cài đặt ngôn ngữ mặc định cho bot là: %1",
 			setLangForCurrent: "Đã cài đặt ngôn ngữ mặc định cho nhóm chat này là: %1",

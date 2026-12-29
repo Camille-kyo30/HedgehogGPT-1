@@ -35,6 +35,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"missingConfig": "Saisis la configuration voulue", "configSuccess": "Configuration enregistrée", "currentConfig": "Configuration autoSetName de ce groupe :\n%1", "notSetConfig": "Aucune configuration autoSetName dans ce groupe", "syntaxError": "Syntaxe : « {pn} on » ou « {pn} off »", "turnOnSuccess": "autoSetName activé", "turnOffSuccess": "autoSetName désactivé", "error": "Erreur autoSetName. Désactive le lien d'invitation du groupe puis réessaie"},
 		vi: {
 			missingConfig: "Vui lòng nhập cấu hình cần thiết",
 			configSuccess: "Cấu hình đã được cài đặt thành công",

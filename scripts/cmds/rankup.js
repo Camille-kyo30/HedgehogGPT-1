@@ -23,6 +23,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"syntaxError": "Utilise {pn} on ou {pn} off", "turnedOn": "Notification de niveau activée", "turnedOff": "Notification de niveau désactivée", "notiMessage": "🎉🎉 Bravo, niveau %1 atteint"},
 		vi: {
 			syntaxError: "Sai cú pháp, chỉ có thể dùng {pn} on hoặc {pn} off",
 			turnedOn: "Đã bật thông báo level up",

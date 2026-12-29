@@ -31,6 +31,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"missingEmoji": "⚠️ Saisis un emoji", "meaningOfEmoji": "📌 Sens de l'emoji %1 :\n\n📄 Sens principal : %2\n\n📑 Autres sens : %3%4\n\n📄 Code : %5\n\n©️ Source : %6\n\n📺 Aperçu sur différentes plateformes :", "meaningOfWikipedia": "\n\n📝 Réagis à ce message pour voir « %1 » sur Wikipédia", "meanOfWikipedia": "📑 « %1 » sur Wikipédia :\n%2", "manyRequest": "⚠️ Trop de requêtes, réessaie plus tard", "notHave": "Aucun"},
 		vi: {
 			missingEmoji: "⚠️ Bạn chưa nhập emoji",
 			meaningOfEmoji: "📌 Ý nghĩa của emoji %1:\n\n📄 Nghĩa đầu tiên: %2\n\n📑 Nghĩa khác: %3%4\n\n📄 Shortcode: %5\n\n©️ Nguồn: %6\n\n📺 Dưới đây là hình ảnh hiện thị của emoji trên một số nền tảng:",

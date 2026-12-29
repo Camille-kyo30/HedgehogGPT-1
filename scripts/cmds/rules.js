@@ -41,6 +41,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"yourRules": "Règles du groupe\n%1", "noRules": "Aucune règle. Ajoutes-en avec `%1rules add`", "noPermissionAdd": "Seuls les admins peuvent ajouter des règles", "noContent": "Saisis le texte de la règle", "success": "Règle ajoutée", "noPermissionEdit": "Seuls les admins peuvent modifier les règles", "invalidNumber": "Numéro de la règle à modifier ?", "rulesNotExist": "La règle %1 n'existe pas", "numberRules": "Ce groupe n'a que %1 règles", "noContentEdit": "Nouveau texte pour la règle %1 ?", "successEdit": "Règle %1 modifiée : %2", "noPermissionMove": "Seuls les admins peuvent déplacer les règles", "invalidNumberMove": "Donne les numéros des 2 règles à échanger", "sameNumberMove": "Impossible d'échanger une règle avec elle-même", "rulesNotExistMove2": "Les règles %1 et %2 n'existent pas", "successMove": "Règles %1 et %2 échangées", "noPermissionDelete": "Seuls les admins peuvent supprimer des règles", "invalidNumberDelete": "Numéro de la règle à supprimer ?", "rulesNotExistDelete": "La règle %1 n'existe pas", "successDelete": "Règle %1 supprimée : %2", "noPermissionRemove": "Seuls les admins peuvent tout supprimer", "confirmRemove": "⚠️ Réagis à ce message pour confirmer la suppression de toutes les règles", "successRemove": "Toutes les règles sont supprimées", "invalidNumberView": "Numéro de la règle à afficher ?"},
 		vi: {
 			yourRules: "Nội quy của nhóm bạn\n%1",
 			noRules: "Hiện tại nhóm bạn chưa có bất kỳ nội quy nào, để thêm nội quy cho nhóm hãy sử dụng `%1rules add`",

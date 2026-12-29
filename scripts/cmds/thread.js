@@ -37,6 +37,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"noPermission": "Tu n'as pas cette permission", "found": "🔎 %1 groupe(s) pour « %2 » :\n%3", "notFound": "❌ Aucun groupe pour « %1 »", "hasBanned": "Le groupe [%1 | %2] est déjà banni :\n» Raison : %3\n» Date : %4", "banned": "Groupe [%1 | %2] banni.\n» Raison : %3\n» Date : %4", "notBanned": "Le groupe [%1 | %2] n'est pas banni", "unbanned": "Groupe [%1 | %2] débanni", "missingReason": "La raison est obligatoire", "info": "» ID : %1\n» Nom : %2\n» Données créées le : %3\n» Membres : %4\n» Garçons : %5\n» Filles : %6\n» Messages : %7%8"},
 		vi: {
 			noPermission: "Bạn không có quyền sử dụng tính năng này",
 			found: "🔎 Tìm thấy %1 nhóm trùng với từ khóa \"%2\" trong dữ liệu của bot:\n%3",

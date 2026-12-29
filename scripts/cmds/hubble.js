@@ -27,6 +27,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"invalidDate": "Date invalide, utilise le format mm-jj", "noImage": "Aucune image pour ce jour"},
 		vi: {
 			invalidDate: "Ngày tháng bạn nhập vào không hợp lệ, vui lòng nhập lại theo định dạng mm-dd",
 			noImage: "Không có ảnh nào được tìm thấy trong ngày này"

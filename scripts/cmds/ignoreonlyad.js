@@ -25,6 +25,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"missingCommandNameToAdd": "⚠️ Saisis la commande à ajouter", "missingCommandNameToDelete": "⚠️ Saisis la commande à retirer", "commandNotFound": "❌ Commande « %1 » introuvable", "commandAlreadyInList": "❌ « %1 » est déjà ignorée", "commandAdded": "✅ « %1 » ajoutée à la liste", "commandNotInList": "❌ « %1 » n'est pas dans la liste", "commandDeleted": "✅ « %1 » retirée de la liste", "ignoreList": "📑 Commandes ignorées dans adminonly :\n%1"},
 		vi: {
 			missingCommandNameToAdd: "⚠️ Vui lòng nhập tên lệnh bạn muốn thêm vào danh sách bỏ qua",
 			missingCommandNameToDelete: "⚠️ Vui lòng nhập tên lệnh bạn muốn xóa khỏi danh sách bỏ qua",

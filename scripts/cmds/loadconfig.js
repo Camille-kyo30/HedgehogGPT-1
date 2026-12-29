@@ -17,6 +17,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"success": "Configuration rechargée"},
 		vi: {
 			success: "Config đã được load lại thành công"
 		},

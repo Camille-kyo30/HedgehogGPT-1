@@ -26,6 +26,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"syntaxError": "Tague une personne, ou n'écris rien pour voir ton UID"},
 		vi: {
 			syntaxError: "Vui lòng tag người muốn xem uid hoặc để trống để xem uid của bản thân"
 		},

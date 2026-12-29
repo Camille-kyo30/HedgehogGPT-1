@@ -27,6 +27,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"antiChangeAvatarOn": "Protection de la photo du groupe activée", "antiChangeAvatarOff": "Protection de la photo du groupe désactivée", "antiChangeAvatarAlreadyOn": "La protection de la photo est déjà active", "antiChangeNameOn": "Protection du nom du groupe activée", "antiChangeNameOff": "Protection du nom du groupe désactivée", "antiChangeNameAlreadyOn": "La protection du nom est déjà active", "antiChangeNicknameOn": "Protection des surnoms du groupe activée", "antiChangeNicknameOff": "Protection des surnoms du groupe désactivée", "antiChangeNicknameAlreadyOn": "La protection des surnoms est déjà active", "antiChangeThemeOn": "Protection du thème du groupe activée", "antiChangeThemeOff": "Protection du thème du groupe désactivée", "antiChangeThemeAlreadyOn": "La protection du thème est déjà active", "antiChangeEmojiOn": "Protection de l'emoji du groupe activée", "antiChangeEmojiOff": "Protection de l'emoji du groupe désactivée", "antiChangeEmojiAlreadyOn": "La protection de l'emoji est déjà active", "missingAvt": "Le groupe n'a pas de photo", "antiChangeAvatarAlreadyOnButMissingAvt": "La protection de la photo est active, mais le groupe n'a pas de photo"},
 		vi: {
 			antiChangeAvatarOn: "Đã bật chức năng chống đổi avatar box chat",
 			antiChangeAvatarOff: "Đã tắt chức năng chống đổi avatar box chat",

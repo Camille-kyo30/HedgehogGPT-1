@@ -24,6 +24,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"turnedOn": "Mode « admin seulement » activé", "turnedOff": "Mode « admin seulement » désactivé", "turnedOnNoti": "Notification aux non-admins activée", "turnedOffNoti": "Notification aux non-admins désactivée"},
 		vi: {
 			turnedOn: "Đã bật chế độ chỉ admin mới có thể sử dụng bot",
 			turnedOff: "Đã tắt chế độ chỉ admin mới có thể sử dụng bot",

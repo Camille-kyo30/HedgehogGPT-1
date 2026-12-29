@@ -20,6 +20,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"invalidDatabase": "❌ Passe la base sur mongodb dans config puis redémarre", "missingFile": "❌ Copie d'abord %1 dans database/data", "formatInvalid": "❌ Format de données invalide", "error": "❌ Erreur :\n%1 : %2", "successThread": "✅ Groupes synchronisés vers mongodb", "successUser": "✅ Utilisateurs synchronisés vers mongodb", "successDashboard": "✅ Tableau de bord synchronisé vers mongodb", "successGlobal": "✅ Données globales synchronisées vers mongodb"},
 		vi: {
 			invalidDatabase: "❌ Vui lòng chuyển database sang mongodb trong config sau đó khởi động lại bot để sử dụng lệnh này",
 			missingFile: "❌ Bạn chưa sao chép dữ liệu file %1 vào thư mục database/data",

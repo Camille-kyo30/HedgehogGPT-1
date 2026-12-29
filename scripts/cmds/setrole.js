@@ -41,6 +41,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"noEditedCommand": "✅ Aucune commande modifiée", "editedCommand": "⚠️ Commandes modifiées :\n", "noPermission": "❗ Réservé aux admins", "commandNotFound": "Commande « %1 » introuvable", "noChangeRole": "❗ Impossible de changer le rôle de « %1 »", "resetRole": "Rôle de « %1 » remis par défaut", "changedRole": "Rôle de « %1 » : %2"},
 		vi: {
 			noEditedCommand: "✅ Hiện tại nhóm bạn không có lệnh nào được chỉnh sửa role",
 			editedCommand: "⚠️ Những lệnh trong nhóm bạn đã chỉnh sửa role:\n",

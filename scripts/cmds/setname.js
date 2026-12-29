@@ -52,6 +52,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"error": "Erreur. Désactive le lien d'invitation du groupe puis réessaie"},
 		vi: {
 			error: "Đã có lỗi xảy ra, thử tắt tính năng liên kết mời trong nhóm và thử lại sau"
 		},

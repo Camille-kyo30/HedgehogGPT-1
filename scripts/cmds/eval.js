@@ -19,6 +19,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"error": "❌ Une erreur est survenue :"},
 		vi: {
 			error: "❌ Đã có lỗi xảy ra:"
 		},

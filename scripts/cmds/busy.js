@@ -22,6 +22,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"turnedOff": "✅ | Mode « ne pas déranger » désactivé", "turnedOn": "✅ | Mode « ne pas déranger » activé", "turnedOnWithReason": "✅ | Mode « ne pas déranger » activé. Raison : %1", "turnedOnWithoutReason": "✅ | Mode « ne pas déranger » activé", "alreadyOn": "%1 est occupé(e)", "alreadyOnWithReason": "%1 est occupé(e) : %2"},
 		vi: {
 			turnedOff: "✅ | Đã tắt chế độ không làm phiền",
 			turnedOn: "✅ | Đã bật chế độ không làm phiền",

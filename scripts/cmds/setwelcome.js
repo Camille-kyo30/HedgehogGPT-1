@@ -52,6 +52,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"turnedOn": "Message de bienvenue activé", "turnedOff": "Message de bienvenue désactivé", "missingContent": "Saisis le texte de bienvenue", "edited": "Message de bienvenue modifié : %1", "reseted": "Message de bienvenue réinitialisé", "noFile": "Aucun fichier à supprimer", "resetedFile": "Fichiers joints réinitialisés", "missingFile": "Réponds à une image, vidéo ou audio", "addedFile": "%1 fichier(s) ajouté(s) à la bienvenue"},
 		vi: {
 			turnedOn: "Đã bật chức năng chào mừng thành viên mới",
 			turnedOff: "Đã tắt chức năng chào mừng thành viên mới",

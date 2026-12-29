@@ -21,6 +21,14 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {
+			translateTo: "⚡ Traduit de %1 vers %2",
+			invalidArgument: "❌ Utilise « on » ou « off »",
+			turnOnTransWhenReaction: `✅ Traduction par réaction activée. Réagis avec "${defaultEmojiTranslate}" à un message pour le traduire.`,
+			turnOffTransWhenReaction: "⛔ Traduction par réaction désactivée",
+			inputEmoji: "🌀 Réagis à ce message pour choisir l'emoji de traduction",
+			emojiSet: "✅ Emoji de traduction : %1"
+		},
 		vi: {
 			translateTo: "⚡ Chiến thuật dịch thành công từ %1 sang %2 🌪️",
 			invalidArgument: "❌ Lỗi cú pháp! Chỉ được chọn on hoặc off",

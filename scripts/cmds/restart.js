@@ -19,6 +19,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"restartting": "🔄 | Redémarrage du bot..."},
 		vi: {
 			restartting: "🔄 | Đang khởi động lại bot..."
 		},

@@ -56,6 +56,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"turnedOn": "Message de départ activé", "turnedOff": "Message de départ désactivé", "missingContent": "Saisis le texte", "edited": "Message de départ modifié :\n%1", "reseted": "Message de départ réinitialisé", "noFile": "Aucun fichier à supprimer", "resetedFile": "Fichier joint réinitialisé", "missingFile": "Réponds à une image, vidéo ou audio", "addedFile": "%1 fichier(s) ajouté(s) au message de départ"},
 		vi: {
 			turnedOn: "Bật tin nhắn tạm biệt thành công",
 			turnedOff: "Tắt tin nhắn tạm biệt thành công",

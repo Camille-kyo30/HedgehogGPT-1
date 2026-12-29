@@ -18,6 +18,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"backedUp": "Données sauvegardées dans scripts/cmds/tmp"},
 		vi: {
 			backedUp: "Đã sao lưu dữ liệu của bot vào thư mục scripts/cmds/tmp"
 		},

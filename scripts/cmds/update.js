@@ -21,6 +21,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"noUpdates": "✅ | GoatBot V2 est à jour (v%1).", "updatePrompt": "💫 | Version actuelle %1, nouvelle %2. Mettre à jour ?\n\n⬆️ | Fichiers modifiés :\n%3%4\n\nℹ️ | https://github.com/ntkhang03/Goat-Bot-V2/commits/main\n💡 | Réagis pour confirmer.", "fileWillDelete": "\n🗑️ | Fichiers supprimés :\n%1", "andMore": " ...et %1 autres", "updateConfirmed": "🚀 | Mise à jour en cours...", "updateComplete": "✅ | Terminé. Redémarrer ? (réponds « yes » ou « y »)", "updateTooFast": "⭕ La mise à jour date de %1 min %2 s. Réessaie dans %3 min %4 s.", "botWillRestart": "🔄 | Le bot redémarre"},
 		vi: {
 			noUpdates: "✅ | Bạn đang sử dụng phiên bản mới nhất của GoatBot V2 (v%1).",
 			updatePrompt: "💫 | Bạn đang sử dụng phiên bản %1. Hiện tại đã có phiên bản %2. Bạn có muốn cập nhật chatbot lên phiên bản mới nhất không?"

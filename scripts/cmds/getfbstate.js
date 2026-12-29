@@ -24,6 +24,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"success": "Fbstate envoyé en message privé"},
 		vi: {
 			success: "Đã gửi fbstate đến bạn, vui lòng kiểm tra tin nhắn riêng của bot"
 		},

@@ -27,6 +27,7 @@ module.exports = {
 	},
 
 	langs: {
+		fr: {"noUserFound": "❌ Personne trouvée pour « %1 »", "userFound": "🔎 %1 personne(s) pour « %2 » :\n%3", "uidRequired": "Donne un UID, tague ou réponds : user ban <uid> <raison>", "reasonRequired": "La raison est obligatoire : user ban <uid> <raison>", "userHasBanned": "[%1 | %2] est déjà banni :\n» Raison : %3\n» Date : %4", "userBanned": "[%1 | %2] a été banni :\n» Raison : %3\n» Date : %4", "uidRequiredUnban": "Donne l'UID à débannir", "userNotBanned": "[%1 | %2] n'est pas banni", "userUnbanned": "[%1 | %2] est débanni"},
 		vi: {
 			noUserFound: "❌ Không tìm thấy người dùng nào có tên khớp với từ khóa: \"%1\" trong dữ liệu của bot",
 			userFound: "🔎 Tìm thấy %1 người dùng có tên trùng với từ khóa \"%2\" trong dữ liệu của bot:\n%3",
