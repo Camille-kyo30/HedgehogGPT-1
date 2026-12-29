@@ -16,27 +16,27 @@ const { isHexColor, colors } = require("./func/colors.js");
 const Prism = require("./func/prism.js");
 
 const { config } = global.GoatBot;
-const { gmailAccount } = config.credentials;
+const { gmailAccount = {} } = config.credentials || {};
 const { clientId, clientSecret, refreshToken, apiKey: googleApiKey } = gmailAccount;
-if (!clientId) {
-	log.err("CREDENTIALS", `Please provide a valid clientId in file ${path.normalize(global.client.dirConfig)}`);
-	process.exit();
-}
-if (!clientSecret) {
-	log.err("CREDENTIALS", `Please provide a valid clientSecret in file ${path.normalize(global.client.dirConfig)}`);
-	process.exit();
-}
-if (!refreshToken) {
-	log.err("CREDENTIALS", `Please provide a valid refreshToken in file ${path.normalize(global.client.dirConfig)}`);
-	process.exit();
+
+// Google Drive/Gmail are optional. The bot can start without OAuth credentials.
+const hasGoogleCredentials = Boolean(clientId && clientSecret && refreshToken);
+let driveApi = null;
+
+if (hasGoogleCredentials) {
+	const oauth2ClientForGGDrive = new google.auth.OAuth2(clientId, clientSecret, "https://developers.google.com/oauthplayground");
+	oauth2ClientForGGDrive.setCredentials({ refresh_token: refreshToken });
+	driveApi = google.drive({
+		version: 'v3',
+		auth: oauth2ClientForGGDrive
+	});
 }
 
-const oauth2ClientForGGDrive = new google.auth.OAuth2(clientId, clientSecret, "https://developers.google.com/oauthplayground");
-oauth2ClientForGGDrive.setCredentials({ refresh_token: refreshToken });
-const driveApi = google.drive({
-	version: 'v3',
-	auth: oauth2ClientForGGDrive
-});
+function requireDriveApi() {
+	if (!driveApi)
+		throw new Error("Google Drive is disabled: configure credentials.gmailAccount (clientId, clientSecret and refreshToken) to use this feature.");
+	return driveApi;
+}
 const word = [
 	'A', 'Á', 'À', 'Ả', 'Ã', 'Ạ', 'a', 'á', 'à', 'ả', 'ã', 'ạ',
 	'Ă', 'Ắ', 'Ằ', 'Ẳ', 'Ẵ', 'Ặ', 'ă', 'ắ', 'ằ', 'ẳ', 'ẵ', 'ặ',
@@ -800,7 +800,7 @@ const drive = {
 		}
 		let response;
 		try {
-			response = (await driveApi.files.create({
+			response = (await requireDriveApi().files.create({
 				resource: {
 					name: fileName,
 					parents: [this.parentID]
@@ -823,7 +823,7 @@ const drive = {
 		if (!id || typeof id !== "string")
 			throw new Error('The first argument (id) must be a string');
 		try {
-			await driveApi.files.delete({
+			await requireDriveApi().files.delete({
 				fileId: id
 			});
 			return true;
@@ -847,7 +847,7 @@ const drive = {
 		if (typeof responseType !== "string")
 			throw new Error('The second argument (responseType) must be a string');
 
-		const response = await driveApi.files.get({
+		const response = await requireDriveApi().files.get({
 			fileId: id,
 			alt: 'media'
 		}, {
@@ -873,7 +873,7 @@ const drive = {
 		if (tempFileNames[id])
 			return tempFileNames[id];
 		try {
-			const { data: response } = await driveApi.files.get({
+			const { data: response } = await requireDriveApi().files.get({
 				fileId: id,
 				fields: "name"
 			});
@@ -889,7 +889,7 @@ const drive = {
 		if (!id || typeof id !== "string")
 			throw new Error('The first argument (id) must be a string');
 		try {
-			await driveApi.permissions.create({
+			await requireDriveApi().permissions.create({
 				fileId: id,
 				requestBody: {
 					role: 'reader',
@@ -909,13 +909,13 @@ const drive = {
 		if (!folderName || typeof folderName !== "string")
 			throw new Error('The first argument (folderName) must be a string');
 		let parentID;
-		const { data: findParentFolder } = await driveApi.files.list({
+		const { data: findParentFolder } = await requireDriveApi().files.list({
 			q: `name="${folderName}" and mimeType="application/vnd.google-apps.folder" and trashed=false`,
 			fields: '*'
 		});
 		const parentFolder = findParentFolder.files.find(i => i.ownedByMe);
 		if (!parentFolder) {
-			const { data } = await driveApi.files.create({
+			const { data } = await requireDriveApi().files.create({
 				requestBody: {
 					name: folderName,
 					mimeType: 'application/vnd.google-apps.folder'
