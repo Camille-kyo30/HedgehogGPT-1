@@ -237,7 +237,7 @@ global.responseUptimeError = responseUptimeError;
 
 global.statusAccountBot = 'good';
 let changeFbStateByCode = false;
-let latestChangeContentAccount = fs.statSync(dirAccount).mtimeMs;
+let latestChangeContentAccount = existsSync(dirAccount) ? fs.statSync(dirAccount).mtimeMs : 0;
 let dashBoardIsRunning = false;
 
 
@@ -1101,8 +1101,12 @@ async function startBot(loginWithEmail) {
 
 	if (global.GoatBot.config.autoReloginWhenChangeAccount) {
 		setTimeout(function () {
+			if (!existsSync(dirAccount)) {
+				log.warn("LOGIN FACEBOOK", `Account file not found: ${dirAccount}. Add your account state file through your private deployment configuration before enabling account-change monitoring.`);
+				return;
+			}
 			watch(dirAccount, async (type) => {
-				if (type == 'change' && changeFbStateByCode == false && latestChangeContentAccount != fs.statSync(dirAccount).mtimeMs) {
+				if (type == 'change' && existsSync(dirAccount) && changeFbStateByCode == false && latestChangeContentAccount != fs.statSync(dirAccount).mtimeMs) {
 					clearInterval(global.intervalRestartListenMqtt);
 					global.compulsoryStopLisening = true;
 					// await stopListening();
