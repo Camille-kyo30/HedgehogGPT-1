@@ -1,155 +1,185 @@
 # index.js
-Goat.newVersionDetected=Vous utilisez la version %1, la dernière version est %2. Pour mettre le bot à jour, tapez dans la console/cmd la commande : node update
+Goat.newVersionDetected=Vous utilisez la version %1, la dernière version est %2. Veuillez mettre à jour pour mieux utiliser le bot en tapant dans la console/cmd la commande : %3
 Goat.autoRestart1=Le bot redémarrera automatiquement dans %1
-Goat.autoRestart2=Le bot redémarrera automatiquement selon la tâche cron : %1
-Goat.googleApiTokenExpired=Le jeton d'actualisation de l'API Google a expiré ou a été révoqué, obtenez-en un nouveau sur https://developers.google.com/oauthplayground/
+Goat.autoRestart2=Le bot redémarrera automatiquement par cron job : %1
+Goat.googleApiTokenExpired=Le jeton d'actualisation Google API a expiré ou a été révoqué, veuillez obtenir un nouveau jeton sur https://developers.google.com/oauthplayground/
 
 # bot/login/login.js
 login.currentlyLogged=Connexion en cours
-login.notFoundDirAccount=Fichier %1 introuvable
-login.loginToken=Connexion avec un jeton d'accès
-login.loginCookieString=Connexion avec des cookies en texte
-login.loginCookieNetscape=Connexion avec des cookies Netscape
-login.loginCookieArray=Connexion avec des cookies en tableau
-login.loginPassword=Connexion avec e-mail et mot de passe...
-login.accountError=Veuillez saisir le jeton à permissions complètes sous la forme %1, ou les cookies en texte %2, ou les cookies en tableau :\n[\n  { name: %3, value: %4 },\n  { name: %5, value: %6 }[...]
-login.cannotFindAccount=Compte Facebook introuvable, choisissez une option (entrez son numéro, ou utilisez les flèches haut et bas puis Entrée) :
-login.chooseAccount=Connexion avec e-mail et mot de passe
-login.chooseToken=Connexion avec un jeton à permissions complètes
-login.chooseCookieString=Connexion avec des cookies en texte
-login.chooseCookieArray=Connexion avec des cookies en tableau
-login.loginWith=Vous avez choisi : %1
-login.inputEmail=> Entrez l'e-mail (identifiant) ou le numéro de téléphone du compte Facebook :
-login.inputPassword=> Entrez votre mot de passe :
-login.input2FA=> Entrez le code 2FA (laissez vide si la 2FA n'est pas activée) :
-login.inputToken=> Entrez votre jeton à permissions complètes (commence par EAAAA) :
-login.inputCookieString=> Entrez vos cookies en texte :
-login.inputCookieArray=> Entrez vos cookies en tableau :
-login.refreshCookie=Actualisation des cookies...
-login.refreshCookieError=Une erreur est survenue lors de l'actualisation des cookies
-login.refreshCookieSuccess=Cookies actualisés avec succès, redémarrez le bot pour utiliser les nouveaux
-login.refreshCookieWarning=L'actualisation automatique des cookies est activée, mais l'e-mail et le mot de passe ne sont pas configurés dans config.json
-login.tokenError=Jeton invalide ou expiré. Saisissez le jeton à permissions complètes sous la forme %1 dans le fichier %2
-login.cookieError=Cookies invalides ou expirés.
-login.loginPasswordError=Erreur lors de la connexion avec l'e-mail et le mot de passe de config.json
+login.notFoundDirAccount=Impossible de trouver le fichier %1
+login.loginToken=Connexion avec jeton d'accès
+login.loginCookieString=Connexion avec chaîne de cookie
+login.loginCookieNetscape=Connexion avec cookie netscape
+login.loginCookieArray=Connexion avec tableau de cookies
+login.loginPassword=Connexion avec email et mot de passe...
+login.accountError=Veuillez entrer le jeton de permission complète sous la forme %1 ou un cookie sous forme de chaîne %2 ou un cookie sous forme de tableau :\n[\n  { name: %3, value: %4 },\n  { name: %5, value: %6 }\n]\n ou\n[\n  { key: %3, value: %4 },\n  { key: %5, value: %6 }\n]\ndans le fichier %7
+login.cannotFindAccount=Impossible de trouver le compte Facebook, choisissez l'une des options suivantes (entrez le numéro pour choisir ou utilisez les flèches haut/bas et Entrée pour confirmer) :
+login.chooseAccount=Connexion avec email et mot de passe
+login.chooseToken=Connexion avec jeton de permission complète
+login.chooseCookieString=Connexion avec chaîne de cookie
+login.chooseCookieArray=Connexion avec tableau de cookies
+login.loginWith=Vous avez choisi de %1
+login.inputEmail=> Veuillez entrer votre email (identifiant) ou numéro de téléphone du compte Facebook :
+login.inputPassword=> Veuillez entrer votre mot de passe :
+login.input2FA=> Veuillez entrer le code 2FA (laissez vide si vous n'avez pas activé la 2FA) :
+login.inputToken=> Veuillez entrer votre jeton de permission complète (commencant par EAAAA) :
+login.inputCookieString=> Veuillez entrer votre chaîne de cookie :
+login.inputCookieArray=> Veuillez entrer votre tableau de cookies :
+login.refreshCookie=Actualisation du cookie...
+login.refreshCookieError=Une erreur est survenue lors de l'actualisation du cookie
+login.refreshCookieSuccess=Cookie actualisé avec succès, redémarrez le bot pour utiliser le nouveau cookie
+login.refreshCookieWarning=Vous avez activé le mode d'actualisation automatique du cookie, mais vous n'avez pas configuré d'email et de mot de passe dans le fichier config.json
+login.tokenError=Le jeton est invalide ou a expiré. Veuillez entrer le jeton de permission complète sous la forme %1 dans le fichier %2
+login.cookieError=Cookie invalide ou expiré.
+login.loginPasswordError=Une erreur est survenue lors de la connexion avec email et mot de passe dans config.json
 login.loginSuccess=Connexion réussie
 login.loginError=Une erreur est survenue lors de la connexion
-login.openDashboardSuccess=Page de gestion du bot ouverte avec succès
-login.openDashboardError=Une erreur est survenue à l'ouverture de la page de gestion du bot
-login.changeGbanData=LES DONNÉES ONT ÉTÉ MODIFIÉES, IMPOSSIBLE DE LANCER LE BOT POUR LE MOMENT
+login.openDashboardSuccess=Page d'administration du bot ouverte avec succès
+login.openDashboardError=Une erreur est survenue lors de l'ouverture de la page d'administration du bot
+login.changeGbanData=LES DONNÉES ONT ÉTÉ MODIFIÉES, IL EST ACTUELLEMENT IMPOSSIBLE DE LANCER LE BOT
 login.errorNoti=Une erreur est survenue lors de la récupération du message
-login.refreshFbstateSuccess=Fichier %1 actualisé
+login.refreshFbstateSuccess=Fichier %1 actualisé avec succès
 login.refreshFbstateError=Une erreur est survenue lors de l'actualisation du fichier %1
 login.youAreBanned=Vous avez été banni du projet Goat-Bot
-login.runBot=Bot lancé avec succès, réception des messages des utilisateurs
-login.notLoggedIn=Une erreur est survenue, vérifiez à nouveau votre compte Facebook
-login.callBackError=Une erreur est survenue dans le callback listenMqtt
-login.userBanned=Vous avez été banni de l'utilisation du bot !
-login.checkGbanError=Erreur lors de la vérification GBAN, mettez le code source à jour (ouvrez cmd et tapez : node update)
+login.runBot=Lancement du bot réussi, début de la réception des messages des utilisateurs
+login.notLoggedIn=Une erreur est survenue, veuillez vérifier votre compte Facebook
+login.callBackError=Une erreur est survenue lors du rappel listenMqtt
+login.userBanned=Vous avez été banni de l'utilisation du bot !!
+login.checkGbanError=Une erreur est survenue lors de la vérification GBAN, essayez de mettre à jour la source vers la dernière version (ouvrez le cmd et tapez : node update)
 login.gbanMessage=Vous avez été banni du projet Goat-Bot le %1 pour la raison : %2\n» Heure : %3
 login.gbanMessageToDate=Vous avez été banni du projet Goat-Bot le %1 pour la raison : %2\n» Heure : %3\n» Jusqu'au : %4
 login.gbanAdminMessage=L'utilisateur %1 a été banni du projet Goat-Bot le %2 pour la raison : %3
-login.openServerUptimeSuccess=🚀 Serveur uptime ouvert : %1
-login.openServerUptimeError=Une erreur est survenue, impossible d'ouvrir le serveur uptime
+login.openServerUptimeSuccess=🚀 Serveur de disponibilité ouvert : %1
+login.openServerUptimeError=Une erreur est survenue, impossible d'ouvrir le serveur de disponibilité
 login.restartListenMessage=Redémarrage de ListenMQTT activé toutes les %1
 login.stopRestartListenMessage=Redémarrage de ListenMQTT désactivé
 login.restartListenMessageError=Une erreur est survenue lors du redémarrage de ListenMQTT
 login.restartListenMessage2=ListenMQTT redémarré avec succès
-login.refreshCookieAfter=Actualisation des cookies dans %1
+login.refreshCookieAfter=Actualisation du cookie après %1
 login.listenMqttClose=ListenMQTT fermé
 login.listenMqttCloseByUser=ListenMQTT fermé par l'utilisateur
-login.retryCheckLiveCookie=Nouvelle vérification des cookies... %1
+login.retryCheckLiveCookie=Nouvelle tentative de vérification du cookie... %1
 login.startBotSuccess=Le bot a démarré avec succès, réception des messages des utilisateurs
 
-version.tooOldVersion=Votre version de Goat-Bot est trop ancienne, mettez-la à jour en tapant la commande %1 dans cmd/console/terminal/shell
+version.tooOldVersion=Vous utilisez une version trop ancienne de Goat-Bot, veuillez mettre à jour vers la dernière version en tapant la commande : %1 dans le cmd/console/terminal/shell
 
 # bot/custom.js
 custom.refreshedFb_dtsg=fb_dtsg et jazoest actualisés avec succès
 custom.refreshedFb_dtsgError=Une erreur est survenue lors de l'actualisation de fb_dtsg et jazoest
 
 # bot/login/loadData.js
-loadData.loadThreadDataSuccess=Données de %1 groupe(s) chargées avec succès !
-loadData.loadUserDataSuccess=Données de %1 utilisateur(s) chargées avec succès !
+loadData.loadThreadDataSuccess=Données de %1 groupes chargées avec succès !
+loadData.loadUserDataSuccess=Données de %1 utilisateurs chargées avec succès !
 loadData.refreshingThreadData=Mise à jour des informations des groupes...
-loadData.refreshThreadDataSuccess=Informations de %1 groupe(s) mises à jour !
-loadData.refreshThreadDataError=Un problème est survenu lors de la mise à jour des informations des groupes !
+loadData.refreshThreadDataSuccess=Informations de %1 groupes mises à jour !
+loadData.refreshThreadDataError=Une erreur est survenue lors de la mise à jour des groupes !
 
 # bot/login/loadScripts.js
-loadScripts.loadScriptsError=Les fichiers %1 ont rencontré une erreur au chargement :
-loadScripts.loadScriptsNotMatchOrigin=Les fichiers %1 ne correspondent pas aux originaux du projet GitHub, assurez-vous que ces commandes sont fiables :
-loadScripts.NOT_FOUND=INTROUVABLE DANS LE CODE SOURCE D'ORIGINE :
-loadScripts.NOT_MATCH=DIFFÉRENT DU CODE SOURCE D'ORIGINE :
+loadScripts.loadScriptsError=Les fichiers %1 ont une erreur lors du chargement :
+loadScripts.loadScriptsNotMatchOrigin=Les fichiers %1 ne correspondent pas aux fichiers originaux du projet github, assurez-vous que ces fichiers de commandes sont fiables :
+loadScripts.NOT_FOUND=NON TROUVÉ DANS LE CODE SOURCE ORIGINAL :
+loadScripts.NOT_MATCH=NE CORRESPOND PAS AU CODE SOURCE ORIGINAL :
 
 # bot/login/socketIO.js
 socketIO.connected=Connecté au serveur socket.io
 socketIO.error=Une erreur est survenue lors de la connexion au serveur socket.io
 
 # bot/handler/handlerCheckData.js
-handlerCheckData.cantCreateThread=Impossible d'écrire le groupe avec l'ID '%1' dans la base de données !
-handlerCheckData.cantCreateUser=Impossible d'écrire l'utilisateur avec l'ID '%1' dans la base de données !
+handlerCheckData.cantCreateThread=Le groupe avec l'id '%1' ne peut pas être écrit dans la base de données !
+handlerCheckData.cantCreateUser=L'utilisateur avec l'id '%1' ne peut pas être écrit dans la base de données !
 
 # bot/handler/handlerEvents.js
-handlerEvents.userBanned=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🚫 Tu es banni. Il fallait réfléchir avant.\n» Raison : %1\n» Heure : %2\n» ID utilisateur : %3
-handlerEvents.threadBanned=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🚫 Ce groupe est banni. Je n'ai rien à ajouter.\n» Raison : %1\n» Heure : %2\n» ID du groupe : %3
-handlerEvents.onlyAdminBox=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🔒 Pour l'instant, seuls les admins du groupe peuvent m'utiliser. Patiente.
-handlerEvents.onlyAdminBot=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🔒 Seul l'admin du bot peut m'utiliser. Ce n'est pas toi.
-handlerEvents.commandNotFound=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n❓ La commande [%1] n'existe pas. Tu l'as inventée ?\n〉 Tape [%2help] et lis la liste.
-handlerEvents.commandNotFound2=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n〉 Un préfixe seul ne veut rien dire. Précise ta commande.\n〉 Créateur : Camille Uchiha
-handlerEvents.commandSyntaxError=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ Ta commande est mal écrite. Un peu de rigueur.\n〉 Tape [%1help %2] pour apprendre à l'utiliser.
-handlerEvents.onlyAdmin=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🔒 La commande "%1" est réservée aux admins du groupe. Inutile d'insister.
-handlerEvents.onlyAdminToUseOnReply=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🔒 Seuls les admins du groupe peuvent répondre à "%1". Laisse-les faire.
-handlerEvents.onlyAdminToUseOnReaction=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🔒 Seuls les admins du groupe peuvent réagir à "%1". Ta réaction ne compte pas.
-handlerEvents.onlyAdminBot2=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🔒 [%1] est réservée à mon admin. Tu n'as pas ce niveau.
-handlerEvents.onlyAdminBot2ToUseOnReply=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🔒 Seul l'admin du bot peut répondre à "%1". Abstiens-toi.
-handlerEvents.onlyAdminBot2ToUseOnReaction=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🔒 Seul l'admin du bot peut réagir à "%1". C'est non.
-handlerEvents.waitingForCommand=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n🕘 Du calme. Attends encore %1s. La patience s'apprend.
-handlerEvents.errorOccurred=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ [%1]\nLa commande "%2" a échoué. Lis l'erreur avant de te plaindre.\n\n%3
-handlerEvents.errorOccurred2=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ [%1]\nLa partie onChat de la commande "%2" a échoué. Lis l'erreur avant de te plaindre.\n\n%3
-handlerEvents.errorOccurred3=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ [%1]\nLa partie onReply de la commande "%2" a échoué. Lis l'erreur avant de te plaindre.\n\n%3
-handlerEvents.errorOccurred4=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ [%1]\nLa partie onReaction de la commande "%2" a échoué. Lis l'erreur avant de te plaindre.\n\n%3
-handlerEvents.errorOccurred5=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ [%1]\nLa partie onEvent de la commande "%2" a échoué. Lis l'erreur avant de te plaindre.\n\n%3
-handlerEvents.errorOccurred6=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ [%1]\nLa partie onEvent de la commande "%2" a échoué. Lis l'erreur avant de te plaindre.\n\n%3
-handlerEvents.errorOccurred7=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ [%1]\nLa partie onAnyEvent de la commande "%2" a échoué. Lis l'erreur avant de te plaindre.\n\n%3
-handlerEvents.cannotFindCommandName=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ Aucun nom de commande pour cette réponse. Difficile de deviner.
-handlerEvents.cannotFindCommand=🎀 Mini bot 🎀\n━━━━━━━━━━━━━━━━━━\n⚠️ La commande "%1" liée à cette réponse est introuvable. Vérifie tes fichiers.
+handlerEvents.userBanned=🎀 Mini bot 🎀\n━━━━━━━━━━\nTu as été banni.\nRaison : %1\nDate : %2\nID : %3
+handlerEvents.threadBanned=🎀 Mini bot 🎀\n━━━━━━━━━━\nCe groupe est banni.\nRaison : %1\nDate : %2\nID : %3
+handlerEvents.onlyAdminBox=Ce groupe est actuellement configuré pour que seuls les administrateurs du groupe puissent utiliser le bot
+handlerEvents.onlyAdminBot=❌ | Actuellement, seul l'administrateur du bot peut utiliser le bot
+
+# Commande introuvable – %1 = nom de la commande, %2 = préfixe
+handlerEvents.commandNotFound=🎀 Mini bot 🎀\n━━━━━━━━━━\nLa commande « %1 » n'existe pas. Lis au moins %2help avant de me déranger.
+handlerEvents.commandNotFound2=🎀 Mini bot 🎀\n━━━━━━━━━━\nTu as tapé le préfixe seul. Consulte %1help, ce n'est pas compliqué.
+handlerEvents.commandSyntaxError=🎀 Mini bot 🎀\n━━━━━━━━━━\nSyntaxe incorrecte. Tape %1help %2 et fais attention cette fois.
+
+# Messages de permission – %1 = nom de l'utilisateur, %2 = nom de la commande
+handlerEvents.onlyAdmin=🎀 Mini bot 🎀\n━━━━━━━━━━\n%1, la commande « %2 » est réservée aux administrateurs du groupe.
+handlerEvents.onlyAdminToUseOnReply=❌ | Salut %1, seuls les administrateurs du groupe peuvent utiliser la fonction de réponse de "%2"
+handlerEvents.onlyAdminToUseOnReaction=❌ | Salut %1, seuls les administrateurs du groupe peuvent utiliser la fonction de réaction de "%2"
+
+handlerEvents.onlyVipUser=💎 | Salut %1, seuls les utilisateurs VIP peuvent utiliser la commande "%2"
+handlerEvents.onlyVipUserToUseOnReply=💎 | Salut %1, seuls les utilisateurs VIP peuvent utiliser la fonction de réponse de "%2"
+handlerEvents.onlyVipUserToUseOnReaction=💎 | Salut %1, seuls les utilisateurs VIP peuvent utiliser la fonction de réaction de "%2"
+
+handlerEvents.onlyPremium=⭐ | Salut %1, seuls les utilisateurs Premium peuvent utiliser la commande "%2"
+handlerEvents.onlyPremiumToUseOnReply=⭐ | Salut %1, seuls les utilisateurs Premium peuvent utiliser la fonction de réponse de "%2"
+handlerEvents.onlyPremiumToUseOnReaction=⭐ | Salut %1, seuls les utilisateurs Premium peuvent utiliser la fonction de réaction de "%2"
+
+handlerEvents.onlyAdminBot2=🎀 Mini bot 🎀\n━━━━━━━━━━\n%1, seul l'admin du bot peut utiliser « %2 ». N'insiste pas.
+handlerEvents.onlyAdminBot2ToUseOnReply=❌ | Salut %1, seul l'administrateur du bot peut utiliser la fonction de réponse de "%2"
+handlerEvents.onlyAdminBot2ToUseOnReaction=❌ | Salut %1, seul l'administrateur du bot peut utiliser la fonction de réaction de "%2"
+
+handlerEvents.onlyDeveloper=💻 | Salut %1, seul le développeur du bot peut utiliser la commande "%2"
+handlerEvents.onlyDeveloperToUseOnReply=💻 | Salut %1, seul le développeur du bot peut utiliser la fonction de réponse de "%2"
+handlerEvents.onlyDeveloperToUseOnReaction=💻 | Salut %1, seul le développeur du bot peut utiliser la fonction de réaction de "%2"
+
+handlerEvents.onlyCreator=👑 | Salut %1, seul le Créateur du bot peut utiliser la commande "%2"
+handlerEvents.onlyCreatorToUseOnReply=👑 | Salut %1, seul le Créateur du bot peut utiliser la fonction de réponse de "%2"
+handlerEvents.onlyCreatorToUseOnReaction=👑 | Salut %1, seul le Créateur du bot peut utiliser la fonction de réaction de "%2"
+
+handlerEvents.waitingForCommand=🎀 Mini bot 🎀\n━━━━━━━━━━\nAttends encore %1 seconde(s). La patience est aussi une compétence.
+handlerEvents.errorOccurred=🎀 Mini bot 🎀\n━━━━━━━━━━\nUne erreur dans « %2 » (%1). Je l'admets, ce n'est pas parfait.\n%3
+handlerEvents.errorOccurred2=❌ [ %1 ]\nUne erreur est survenue sur la fonction onChat de "%2"\n\n%3
+handlerEvents.errorOccurred3=❌ [ %1 ]\nUne erreur est survenue lors de l'exécution de onReply pour "%2"\n\n%3
+handlerEvents.errorOccurred4=❌ [ %1 ]\nUne erreur est survenue lors de l'exécution de onReaction pour "%2"\n\n%3
+handlerEvents.errorOccurred5=❌ [ %1 ]\nUne erreur est survenue lors de l'exécution de onEvent pour "%2"\n\n%3
+handlerEvents.errorOccurred6=❌ [ %1 ]\nUne erreur est survenue lors de l'exécution de onEvent pour "%2"\n\n%3
+handlerEvents.errorOccurred7=❌ [ %1 ]\nUne erreur est survenue lors de l'exécution de onAnyEvent pour "%2"\n\n%3
+handlerEvents.cannotFindCommandName=❌ Impossible de trouver le nom de la commande pour exécuter cette réponse !
+handlerEvents.cannotFindCommand=❌ Impossible de trouver la commande "%1" pour exécuter cette réponse !
+
+# Réponse au préfixe seul – %1 = nom de l'utilisateur, %2 = préfixe
+handlerEvents.prefixOnly=Salut %1, tu viens de taper le préfixe seul "%2" — mais que veux-tu que je fasse ? 🤔 Essaie %2help pour voir toutes les commandes disponibles !
+
+# Messages du mode global
+handlerEvents.onlyVipUserGlobal=💎 Seuls les utilisateurs VIP et plus haut peuvent utiliser le bot
+handlerEvents.onlyDeveloperGlobal=👑 Seuls les développeurs et plus haut peuvent utiliser le bot
+handlerEvents.onlyPremiumGlobal=⭐ Seuls les utilisateurs Premium et plus haut peuvent utiliser le bot
 
 # bot/autoUptime.js
 autoUptime.autoUptimeTurnedOn=Mode AutoUptime activé
 
 # database/controller/index.js
-indexController.connectingMongoDB=Connexion à la base de données MONGODB
-indexController.connectMongoDBSuccess=Base de données MongoDB connectée avec succès !
-indexController.connectMongoDBError=Erreur lors de la connexion à la base de données MongoDB :
-indexController.connectingMySQL=Connexion à la base de données SQLITE
-indexController.connectMySQLSuccess=Base de données SQLITE connectée avec succès !
-indexController.connectMySQLError=Erreur lors de la connexion à la base de données SQLITE :
+indexController.connectingMongoDB=Connexion à la base de données MongoDB
+indexController.connectMongoDBSuccess=Connexion à la base de données MongoDB réussie !
+indexController.connectMongoDBError=Une erreur est survenue lors de la connexion à la base de données MongoDB :
+indexController.connectingMySQL=Connexion à une base de données SQLite
+indexController.connectMySQLSuccess=Connexion à la base de données SQLite réussie !
+indexController.connectMySQLError=Une erreur est survenue lors de la connexion à une base de données SQLite :
 
 # updater.js
-updater.updateTooFast=Attendez au moins 5 minutes après le dernier commit pour mettre à jour sans erreur, encore %1 minutes %2 secondes
+updater.updateTooFast=Veuillez attendre au moins 5 minutes après le dernier commit pour mettre à jour sans erreur, %1 minutes %2 secondes restantes
 updater.latestVersion=Vous utilisez la dernière version
-updater.cantFindVersion=Vous utilisez une version inconnue (%1), vérifiez votre fichier package.json
-updater.newVersions=%1 nouvelle(s) version(s) disponible(s), début de la mise à jour...
+updater.cantFindVersion=Vous utilisez une version indéfinie (%1), veuillez vérifier votre fichier package.json
+updater.newVersions=Il y a %1 nouvelles versions à mettre à jour, lancement de la mise à jour...
 updater.updateSuccess=Mise à jour réussie%1
-updater.configChanged=Le fichier %1 a été modifié, vérifiez à nouveau votre config.json
-updater.installingPackages=Installation des dépendances du bot...
-updater.installSuccess=Dépendances installées, redémarrez le bot pour utiliser la nouvelle version
-updater.backupSuccess=Fichiers modifiés sauvegardés dans le dossier %1
+updater.configChanged=Le fichier %1 a été modifié, veuillez vérifier votre fichier config.json
+updater.installingPackages=Installation des dépendances pour le bot...
+updater.installSuccess=Dépendances installées avec succès, redémarrez le bot pour utiliser la nouvelle version
+updater.backupSuccess=Sauvegarde réussie des fichiers modifiés, consultez le dossier %1
 updater.restartToApply=. Redémarrez le bot pour appliquer la nouvelle version
-updater.skipFile=Une nouvelle version du fichier %1 existe, mais vous l'avez ignoré pendant la mise à jour avec le commentaire %2 dans ce fichier
+updater.skipFile=Il y a une nouvelle version du fichier %1, mais tu as ignoré ce fichier lors de la mise à jour avec le commentaire %2 dans ce fichier
 
 # dashboard/routes/verifyfbid.js
-verifyfbid.sendCode=🎀 Mini bot 🎀\nTon code de vérification :\n%1\nValable %2 minutes. Ne le partage avec personne.
+verifyfbid.sendCode=Votre code de vérification est :\n%1\nLe code est valable pendant %2 minutes
 
 # utils.js
-utils.errorOccurred=🎀 Mini bot 🎀\n⚠️ Une erreur est survenue. Analyse-la calmement.\n\n%1
+utils.errorOccurred=❌ Une erreur est survenue :\n\n%1
 
-# for command
-command.restartedBot=🎀 Mini bot 🎀\nRedémarrage terminé. Je suis de retour, évidemment.
+# pour la commande
+command.restartedBot=Le bot a redémarré
 
 # dashboard/app.js
-app.googleApiRefreshTokenExpired=Le jeton d'actualisation de l'API Google a expiré ou a été révoqué, obtenez-en un nouveau sur https://developers.google.com/oauthplayground/
-app.tooManyRequests=Trop de requêtes en une minute. Réessayez plus tard.
-app.notPermissionChangeFbstate=Vous n'avez pas la permission de modifier le fbstate !
-app.notFoundFbstate=Veuillez saisir le fbstate !
+app.googleApiRefreshTokenExpired=Le jeton d'actualisation Google API a expiré ou a été révoqué, veuillez obtenir un nouveau jeton sur https://developers.google.com/oauthplayground/
+app.tooManyRequests=Trop de requêtes dans la dernière minute. Réessaye plus tard.
+app.notPermissionChangeFbstate=Tu n'as pas la permission de modifier le fbstate !
+app.notFoundFbstate=Veuillez entrer un fbstate !
 app.changedFbstateSuccess=Fbstate modifié avec succès !
-app.serverError=Erreur du serveur, réessayez plus tard !
+app.serverError=Erreur du serveur, veuillez réessayer plus tard.

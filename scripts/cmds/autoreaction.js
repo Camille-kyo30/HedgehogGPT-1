@@ -88,28 +88,33 @@ module.exports = {
     countDown: 3,
     role: 0,
     shortDescription: "Auto-réactions textuelles + Miroir universel de TOUS les émojis",
-    longDescription: "Réagit aux mots-clés du JSON et renvoie instantanément le même émoji si l'utilisateur en utilise un, sans réagir aux messages du bot.",
+    longDescription: "Réagit aux mots-clés du JSON et renvoie instantanément le même émoji si l'utilisateur en utilise un.",
     category: "fun",
     guide: { fr: "{p}{n} add [mot] [emoji] | {p}{n} remove [mot] | {p}{n} list | {p}{n} stop | {p}{n} on" }
   },
 
   onStart: async function ({ api, event, args, message }) {
-    const { threadID } = event;
+    const { threadID, messageID } = event;
     const config = getConfig();
 
     if (!global.autoreact_status) global.autoreact_status = new Map();
 
     if (!args || args.length === 0) {
-      const currentStatus = global.autoreact_status.get(threadID) === "off" ? "🛑 DÉSACTIVÉ" : "✅ ACTIVÉ";
+      const isOff = global.autoreact_status.get(threadID) === "off";
+      const currentStatus = isOff ? "🛑 DÉSACTIVÉ" : "✅ ACTIVÉ";
+
       return message.reply(
-        `⚙️ ─── 『 AUTO-REACTION v2.1 』 ─── ⚙️\n\n` +
-        `📊 Statut Miroir & Mots-clés : ${currentStatus}\n\n` +
-        `👉 \`{p}autoreaction add [mot] [emoji]\` : Ajouter un mot-clé\n` +
-        `👉 \`{p}autoreaction remove [mot]\` : Supprimer un mot-clé\n` +
-        `👉 \`{p}autoreaction list\` : Afficher les ${config.rules.length} mots-clés\n\n` +
-        `👑 ─── 『 ZONE ADMIN BOT 』 ─── 👑\n` +
-        `👉 \`{p}autoreaction stop\` : Désactiver le module (Anti-Spam)\n` +
-        `👉 \`{p}autoreaction on\` : Réactiver le module`
+        `⚙️━━━『 𝗔𝗨𝗧𝗢-𝗥𝗘𝗔𝗖𝗧𝗜𝗢𝗡 𝘃𝟮 』━━━⚙️\n\n` +
+        `📊 Statut actuel : ${currentStatus}\n` +
+        `📚 Mots-clés enregistrés : ${config.rules.length}\n` +
+        `✨ Miroir universel émojis : Actif\n\n` +
+        `🔧 ─── Commandes ─── 🔧\n` +
+        `👉 {p}autoreaction add [mot] [emoji]\n` +
+        `👉 {p}autoreaction remove [mot]\n` +
+        `👉 {p}autoreaction list\n\n` +
+        `👑 ─── Zone Admin ─── 👑\n` +
+        `👉 {p}autoreaction stop\n` +
+        `👉 {p}autoreaction on`
       );
     }
 
@@ -117,68 +122,79 @@ module.exports = {
 
     if (action === "stop" || action === "off") {
       global.autoreact_status.set(threadID, "off");
-      return message.reply("🛑 L'Auto-Réaction et le Miroir d'émojis ont été désactivés dans ce groupe.");
+      return message.reply(
+        `🛑━━━『 𝗔𝗨𝗧𝗢-𝗥𝗘𝗔𝗖𝗧𝗜𝗢𝗡 』━━━🛑\n\n` +
+        `❌ Module désactivé dans ce groupe.\n` +
+        `💤 Plus aucune réaction automatique ni miroir d'émojis ne sera envoyée.\n\n` +
+        `↩️ Tape {p}autoreaction on pour tout réactiver.`
+      );
     }
 
     if (action === "on" || action === "start") {
       global.autoreact_status.set(threadID, "on");
-      return message.reply("✅ L'Auto-Réaction et le Miroir d'émojis sont de nouveau actifs !");
+      return message.reply(
+        `✅━━━『 𝗔𝗨𝗧𝗢-𝗥𝗘𝗔𝗖𝗧𝗜𝗢𝗡 』━━━✅\n\n` +
+        `🔥 Module réactivé avec succès !\n` +
+        `🪞 Miroir universel d'émojis : ON\n` +
+        `📚 ${config.rules.length} mots-clés surveillés\n\n` +
+        `Le bot va maintenant réagir automatiquement dans ce groupe.`
+      );
     }
 
     if (action === "add") {
       const keyword = args[1]?.toLowerCase();
       const emoji = args[2];
 
-      if (!keyword || !emoji)
-        return message.reply("⚠️ Syntaxe incorrecte. Exemple : `{p}autoreaction add bonjour ❤️`.");
+      if (!keyword || !emoji) {
+        return message.reply(
+          `⚠️ Syntaxe incorrecte.\n💡 Exemple : {p}autoreaction add bonjour ❤️`
+        );
+      }
 
       const exists = config.rules.find(r => r.keyword === keyword);
-      if (exists) exists.emoji = emoji;
-      else config.rules.push({ keyword, emoji });
+      if (exists) { exists.emoji = emoji; } else { config.rules.push({ keyword, emoji }); }
 
       saveConfig(config);
-      return message.reply(`✅ Règle enregistrée : "${keyword}" déclenchera désormais ${emoji}.`);
+      return message.reply(
+        `✅ Règle enregistrée !\n📝 "${keyword}" ➡️ ${emoji}`
+      );
     }
 
     if (action === "remove") {
       const keyword = args[1]?.toLowerCase();
-      if (!keyword) return message.reply("⚠️ Précisez le mot-clé à supprimer.");
+      if (!keyword) return message.reply("⚠️ Précise le mot-clé à supprimer.");
 
       const initialLength = config.rules.length;
       config.rules = config.rules.filter(r => r.keyword !== keyword);
 
-      if (config.rules.length === initialLength)
+      if (config.rules.length === initialLength) {
         return message.reply(`❌ Aucun mot-clé correspondant à "${keyword}" trouvé.`);
+      }
 
       saveConfig(config);
-      return message.reply(`🗑️ La règle pour le mot "${keyword}" a été supprimée.`);
+      return message.reply(`🗑️ La règle pour "${keyword}" a été supprimée avec succès.`);
     }
 
     if (action === "list") {
       if (config.rules.length === 0) return message.reply("ℹ️ Aucun mot-clé configuré.");
       const listText = config.rules.map((r, i) => `${i + 1}. [ ${r.keyword} ] ➡️ ${r.emoji}`).join("\n");
-      return message.reply(`📋 Liste des mots-clés actifs :\n\n${listText}\n\n✨ Note : Le bot fait aussi automatiquement miroir sur tous les émojis du monde !`);
+      return message.reply(
+        `📋━━『 𝗠𝗢𝗧𝗦-𝗖𝗟𝗘𝗦 𝗔𝗖𝗧𝗜𝗙𝗦 』━━📋\n\n${listText}\n\n` +
+        `✨ Le bot fait aussi automatiquement miroir sur TOUS les émojis du monde !`
+      );
     }
 
-    return message.reply("❌ Sous-commande inconnue.");
+    return message.reply("❌ Sous-commande inconnue. Tape {p}autoreaction pour voir le menu.");
   },
 
-  // ÉCOUTEUR DE CHAT AMÉLIORÉ (MIROIR UNIVERSEL)
   onChat: async function ({ api, event }) {
-    const { threadID, messageID, body, senderID, author, userID } = event;
+    const { threadID, messageID, body } = event;
 
     if (!body) return;
 
-    // Vérification du commutateur On/Off de l'administration
     if (global.autoreact_status && global.autoreact_status.get(threadID) === "off") return;
 
-    // Ignorer les messages envoyés par le bot lui-même
-    const botID = String(api.getCurrentUserID());
-    const sender = String(senderID || author || userID || "");
-    if (botID && sender && sender === botID) return;
-
-    // 1. DÉTECTION DU MIROIR UNIVERSEL DE TOUS LES ÉMOJIS
-    const emojiRegex = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{2600}-\u{27BF}]/u;
+    const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F191}-\u{1F251}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{1F900}-\u{1F9FF}]/u;
 
     const match = body.match(emojiRegex);
     if (match) {
@@ -188,7 +204,6 @@ module.exports = {
       }, true);
     }
 
-    // 2. DÉTECTION DES MOTS-CLÉS CLASSIQUES
     const config = getConfig();
     const textReceived = body.toLowerCase();
 

@@ -20,6 +20,10 @@
 const { spawn } = require("child_process");
 const log = require("./logger/log.js");
 
+// Hébergeurs sans « fichier secret » (Railway) : appstate fourni par la variable APPSTATE.
+if (process.env.APPSTATE)
+	require("fs").writeFileSync(require("path").join(__dirname, "account.txt"), process.env.APPSTATE);
+
 function startProject() {
 	const child = spawn("node", ["Goat.js"], {
 		cwd: __dirname,

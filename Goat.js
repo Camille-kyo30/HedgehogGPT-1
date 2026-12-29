@@ -220,30 +220,19 @@ if (config.autoRestart) {
 	// ———————————————— SETUP MAIL ———————————————— //
 	const { gmailAccount } = config.credentials;
 	const { email, clientId, clientSecret, refreshToken } = gmailAccount;
-	const OAuth2 = google.auth.OAuth2;
-	const OAuth2_client = new OAuth2(clientId, clientSecret);
-	OAuth2_client.setCredentials({ refresh_token: refreshToken });
-	let accessToken;
-	try {
-		accessToken = await OAuth2_client.getAccessToken();
-	}
-	catch (err) {
-		throw new Error(getText("Goat", "googleApiTokenExpired"));
-	}
-	const transporter = nodemailer.createTransport({
-		host: 'smtp.gmail.com',
-		service: 'Gmail',
-		auth: {
-			type: 'OAuth2',
-			user: email,
-			clientId,
-			clientSecret,
-			refreshToken,
-			accessToken
+	// Gmail et Google Drive sont facultatifs : sans identifiants, le bot démarre sans eux.
+	const useGoogle = Boolean(email && clientId && clientSecret && refreshToken);
+	if (useGoogle) {
+		const OAuth2 = google.auth.OAuth2;
+		const OAuth2_client = new OAuth2(clientId, clientSecret);
+		OAuth2_client.setCredentials({ refresh_token: refreshToken });
+		let accessToken;
+		try {
+			accessToken = await OAuth2_client.getAccessToken();
 		}
-	});
-
-	async function sendMail({ to, subject, text, html, attachments }) {
+		catch (err) {
+			throw new Error(getText("Goat", "googleApiTokenExpired"));
+		}
 		const transporter = nodemailer.createTransport({
 			host: 'smtp.gmail.com',
 			service: 'Gmail',
@@ -256,20 +245,35 @@ if (config.autoRestart) {
 				accessToken
 			}
 		});
-		const mailOptions = {
-			from: email,
-			to,
-			subject,
-			text,
-			html,
-			attachments
-		};
-		const info = await transporter.sendMail(mailOptions);
-		return info;
-	}
 
-	global.utils.sendMail = sendMail;
-	global.utils.transporter = transporter;
+		async function sendMail({ to, subject, text, html, attachments }) {
+			const transporter = nodemailer.createTransport({
+				host: 'smtp.gmail.com',
+				service: 'Gmail',
+				auth: {
+					type: 'OAuth2',
+					user: email,
+					clientId,
+					clientSecret,
+					refreshToken,
+					accessToken
+				}
+			});
+			const mailOptions = {
+				from: email,
+				to,
+				subject,
+				text,
+				html,
+				attachments
+			};
+			const info = await transporter.sendMail(mailOptions);
+			return info;
+		}
+
+		global.utils.sendMail = sendMail;
+		global.utils.transporter = transporter;
+	}
 
 	// ———————————————— CHECK VERSION ———————————————— //
 	const { data: { version } } = await axios.get("https://raw.githubusercontent.com/ntkhang03/Goat-Bot-V2/main/package.json");
@@ -283,8 +287,8 @@ if (config.autoRestart) {
 			colors.hex("#eb6a07", "node update")
 		));
 	// —————————— CHECK FOLDER GOOGLE DRIVE —————————— //
-	const parentIdGoogleDrive = await utils.drive.checkAndCreateParentFolder("GoatBot");
-	utils.drive.parentID = parentIdGoogleDrive;
+	if (useGoogle)
+		utils.drive.parentID = await utils.drive.checkAndCreateParentFolder("GoatBot");
 	// ———————————————————— LOGIN ———————————————————— //
 	require(`./bot/login/login${NODE_ENV === 'development' ? '.dev.js' : '.js'}`);
 })();

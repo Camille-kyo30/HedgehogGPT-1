@@ -14,7 +14,7 @@ module.exports = {
  },
 
  onStart: async function ({ message, args, api, event }) {
- const permission = ["61587455871434"];
+ const permission = ["61593963982581"];
  if (!permission.includes(event.senderID)) {
  // L'encadrement pour le refus (bien méchant)
  return api.sendMessage(
