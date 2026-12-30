@@ -254,10 +254,17 @@ module.exports = {
 		else if (args[0] == "unload") {
 			if (!args[1])
 				return message.reply(getLang("missingCommandNameUnload"));
-			const infoUnload = unloadScripts("cmds", args[1], configCommands, getLang);
-			infoUnload.status == "success" ?
-				message.reply(getLang("unloaded", infoUnload.name)) :
-				message.reply(getLang("unloadedError", infoUnload.name, infoUnload.error.name, infoUnload.error.message));
+			// Accepte le nom avec ou sans .js ; un fichier absent ne fait plus planter la commande
+			const fileName = args[1].replace(/\.js$/i, "");
+			try {
+				const infoUnload = unloadScripts("cmds", fileName, configCommands, getLang);
+				infoUnload.status == "success" ?
+					message.reply(getLang("unloaded", infoUnload.name)) :
+					message.reply(getLang("unloadedError", infoUnload.name, infoUnload.error.name, infoUnload.error.message));
+			}
+			catch (error) {
+				message.reply(getLang("unloadedError", fileName, error.name, error.message));
+			}
 		}
 		else if (args[0] == "install") {
 			let url = args[1];
